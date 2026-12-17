@@ -1,0 +1,28 @@
+{
+  "comun": {
+    "nombreApp": "GamesPairing",
+    "sinConexion": "Sin conexión a internet. Mostrando datos guardados en caché.",
+    "cargando": "Cargando...",
+    "reintentar": "Reintentar",
+    "guardar": "Guardar",
+    "cancelar": "Cancelar"
+  },
+  "navegacion": {
+    "descubrir": "Descubrir",
+    "coincidencias": "Coincidencias",
+    "perfil": "Perfil",
+    "ajustes": "Ajustes"
+  },
+  "inicio": {
+    "titulo": "Encuentra con quién jugar",
+    "subtitulo": "Juegos de mesa, rol y TCG cerca de ti u online.",
+    "estadoBase": "Base del proyecto lista para comenzar el MVP."
+  },
+  "ajustes": {
+    "titulo": "Ajustes",
+    "idioma": "Idioma",
+    "idiomaAutomatico": "Automático (dispositivo)",
+    "idiomaEspanol": "Español",
+    "idiomaIngles": "Inglés"
+  }
+}
