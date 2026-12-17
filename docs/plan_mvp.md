@@ -11,6 +11,16 @@ Criterio de cierre por cada fase/tarea:
 
 ---
 
+## Pendiente para la próxima sesión
+- **Estado actual**: rama `feature/base-proyecto` con Fase 1 terminada y verificada (`typecheck`, `lint`, `jest` y `expo doctor`).
+- **Pendiente de verificación manual**: probar la app en móvil físico (iOS y Android) con Expo Go (`npm start`).
+- **Decisiones pendientes antes de continuar**:
+  1. ¿Autorizas fusionar `feature/base-proyecto` en `develop`?
+  2. ¿Comenzamos la **Fase 2** (esquema de base de datos, Storage para avatares, políticas RLS con pruebas y Edge Function de borrado de cuenta en Supabase región UE)?
+  3. ¿Tienes ya creado un proyecto en Supabase (región UE) o prefieres configurarlo/conectarlo al iniciar la Fase 2?
+
+---
+
 ## Fase 0 — Inicialización del repositorio y Git Flow
 - [x] Leer [AGENTS.md](../AGENTS.md) y definir reglas del proyecto.
 - [x] Crear [.gitignore](../.gitignore) con `.env`, `.env*.local` y `.DS_Store`.
