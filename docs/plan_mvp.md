@@ -24,14 +24,14 @@ Criterio de cierre por cada fase/tarea:
 - [x] Crear rama `feature/base-proyecto` desde `develop`.
 - [x] Guardar copia del plan de desarrollo en el repositorio (`docs/plan_mvp.md`).
 - [x] Configurar identidad de Git global (`user.name` y `user.email`).
-- [ ] Instalar entorno local (Homebrew, Node.js LTS / npm y Watchman).
-- [ ] Inicializar Expo (último SDK estable) con Expo Router y TypeScript (`strict: true`).
-- [ ] Crear estructura de carpetas: `app/`, `src/funciones/` (`perfil/`, `descubrir/`, `coincidencias/`, `chat/`, `autenticacion/`), `src/compartido/`, `src/i18n/`, `supabase/migrations/`, `supabase/functions/`.
-- [ ] Configurar ESLint, Prettier, Jest y React Native Testing Library.
-- [ ] Configurar `i18next` + `expo-localization` con `es.json` y `en.json` (idioma del dispositivo; inglés por defecto si no es `es` o `en`).
-- [ ] Configurar Zustand y TanStack Query con persistencia en caché para modo sin conexión + banner global de estado offline.
-- [ ] Crear `.env.example` y cliente base de Supabase (solo URL y clave pública).
-- [ ] Ejecutar lint, tipos, pruebas base y verificar arranque en iOS/Android.
+- [x] Instalar entorno local (`nvm` y Node.js LTS `v26.15.1` / `npm`; Homebrew no soporta Mac Intel y Metro usa watcher nativo de Node).
+- [x] Inicializar Expo (SDK 58) con Expo Router y TypeScript (`strict: true`).
+- [x] Crear estructura de carpetas: `app/`, `src/funciones/` (`perfil/`, `descubrir/`, `coincidencias/`, `chat/`, `autenticacion/`), `src/compartido/`, `src/i18n/`, `supabase/migrations/`, `supabase/functions/`.
+- [x] Configurar ESLint, Prettier, Jest y React Native Testing Library.
+- [x] Configurar `i18next` + `expo-localization` con `es.json` y `en.json` (idioma del dispositivo; inglés por defecto si no es `es` o `en`).
+- [x] Configurar Zustand y TanStack Query con persistencia en caché para modo sin conexión + banner global de estado offline.
+- [x] Crear `.env.example` y cliente base de Supabase (solo URL y clave pública).
+- [x] Ejecutar lint, tipos, pruebas base y `expo doctor` (pendiente verificación en iOS/Android con Expo Go al no tener Xcode/Android Studio instalados).
 - [ ] Fusionar `feature/base-proyecto` en `develop` (previa aprobación).
 
 ---
