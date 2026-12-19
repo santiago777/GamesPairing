@@ -1,0 +1,28 @@
+{
+  "comun": {
+    "nombreApp": "GamesPairing",
+    "sinConexion": "No internet connection. Showing cached data.",
+    "cargando": "Loading...",
+    "reintentar": "Retry",
+    "guardar": "Save",
+    "cancelar": "Cancel"
+  },
+  "navegacion": {
+    "descubrir": "Discover",
+    "coincidencias": "Matches",
+    "perfil": "Profile",
+    "ajustes": "Settings"
+  },
+  "inicio": {
+    "titulo": "Find people to play with",
+    "subtitulo": "Board games, RPGs, and TCGs nearby or online.",
+    "estadoBase": "Project foundation ready for the MVP."
+  },
+  "ajustes": {
+    "titulo": "Settings",
+    "idioma": "Language",
+    "idiomaAutomatico": "Automatic (device)",
+    "idiomaEspanol": "Spanish",
+    "idiomaIngles": "English"
+  }
+}
