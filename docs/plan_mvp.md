@@ -11,6 +11,32 @@ Criterio de cierre por cada fase/tarea:
 
 ---
 
+## Estado actual (22 de diciembre de 2026)
+- **Fases 0 y 1:** completadas y fusionadas en `develop`.
+- **Fase 2:** completada en la rama `feature/esquema-supabase-rls` y verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, región UE `eu-west-1` Irlanda, PostgreSQL 17): 3 migraciones aplicadas y 15/15 aserciones pgTAP correctas.
+- **Pendiente inmediato:** fusionar `feature/esquema-supabase-rls` en `develop` (previa aprobación) y crear el `.env` local con la URL y la clave `anon`.
+
+---
+
+## Stack tecnologico
+
+| Capa | Tecnologias |
+| --- | --- |
+| App movil | React Native 0.88.2, React 19.3.0, Expo SDK 58 (`~58.1.4`), TypeScript 6 en modo `strict` |
+| Navegacion | Expo Router `~58.1.1` |
+| Datos remotos y caché | TanStack Query `^5.108.8` con persistencia en AsyncStorage (`@tanstack/query-async-storage-persister`), `@react-native-community/netinfo` para estado de conexion |
+| Estado local | Zustand `^5.1.0` |
+| Backend | Supabase (proyecto en UE, `eu-west-1` Irlanda): Auth, Postgres, Storage, Realtime y Edge Functions; cliente `@supabase/supabase-js ^2.120.1` |
+| Formularios y validacion | React Hook Form `^7.93.0`, `@hookform/resolvers ^7.0.22` y Zod `^4.6.7` |
+| Traducciones | i18next `^27.2.13`, react-i18next `^18.0.3` y expo-localization `~58.0.5` (`es.json` y `en.json`) |
+| Seguridad | Row Level Security en todas las tablas, bucket privado `avatares`, Edge Function `borrar-cuenta` con `service_role` solo en servidor |
+| Pruebas | Jest `~30.5.2`, jest-expo `~58.0.17` y React Native Testing Library `^14.1.1`; pgTAP para politicas RLS |
+| Calidad de codigo | ESLint 9 con `eslint-config-expo` y Prettier `^3.10.3` |
+| Compilacion y publicacion | EAS (pendiente de configurar `eas.json` en la Fase 7) |
+| Entorno local | Node.js `v26.15.1` (nvm) y npm; Supabase CLI via `npx` para migraciones y pruebas remotas |
+
+---
+
 ## Fase 0 — Inicialización del repositorio y Git Flow
 - [x] Leer [AGENTS.md](../AGENTS.md) y definir reglas del proyecto.
 - [x] Crear [.gitignore](../.gitignore) con `.env`, `.env*.local` y `.DS_Store`.
@@ -37,14 +63,20 @@ Criterio de cierre por cada fase/tarea:
 ---
 
 ## Fase 2 — Base de datos, Supabase (UE), RLS y RGPD (`feature/esquema-supabase-rls`)
-- [ ] Obtener aprobación para crear/aplicar esquema de BD, RLS y proyecto Supabase en región UE.
-- [ ] Crear rama `feature/esquema-supabase-rls` desde `develop`.
-- [ ] Definir migraciones en `supabase/migrations/` (identificadores en español sin tildes ni `ñ`): `perfiles`, `juegos_favoritos`, `interacciones`, `coincidencias`, `mensajes`, `bloqueos`, `denuncias`, `consentimientos_rgpd`.
-- [ ] Configurar almacenamiento de avatares en Supabase Storage con políticas de acceso.
-- [ ] Implementar modelo de ubicación privada: guardar solo zona aproximada / referencia imprecisa y exponer únicamente nombre de zona y distancia redondeada.
-- [ ] Activar Row Level Security (RLS) en todas las tablas.
-- [ ] Escribir y ejecutar pruebas automatizadas de políticas RLS (aislamiento, bloqueos, chat solo con coincidencia mutua).
-- [ ] Implementar Edge Function de borrado completo de cuenta (con `service_role` solo en servidor).
+- [x] Obtener aprobación para crear el esquema de BD y RLS.
+- [x] Crear rama `feature/esquema-supabase-rls` desde `develop`.
+- [x] Definir migraciones en `supabase/migrations/` (identificadores en español sin tildes ni `ñ`): `perfiles`, `datos_privados_usuario`, `ubicaciones_aproximadas`, `juegos_favoritos`, `interacciones`, `coincidencias`, `mensajes`, `bloqueos`, `denuncias`, `consentimientos_rgpd`.
+- [x] Configurar bucket privado `avatares` en Supabase Storage con políticas de acceso (upsert con `INSERT` + `SELECT` + `UPDATE`).
+- [x] Implementar modelo de ubicación privada: guardar solo celda aproximada redondeada y exponer únicamente `zona_aproximada` y `distancia_km_redondeada` mediante `buscar_perfiles_descubrir`.
+- [x] Activar Row Level Security (RLS) en todas las tablas con `TO authenticated` y `(select auth.uid())`.
+- [x] Escribir suite de pruebas pgTAP de políticas RLS (`supabase/tests/rls_pruebas.sql`).
+- [x] Implementar Edge Function de borrado completo de cuenta (`supabase/functions/borrar-cuenta/index.ts`, con `service_role` solo en servidor).
+- [x] Crear tipos TypeScript estrictos en `src/compartido/tipos/base-datos.ts`.
+- [x] Corregir comprobacion de bloqueos mutuos en RLS mediante funcion `security definer` (`hay_bloqueo_entre`) y ampliar pruebas pgTAP a 15 aserciones.
+- [x] Aplicar migraciones y ejecutar las pruebas pgTAP contra el proyecto Supabase remoto en región UE (`eu-west-1`, Irlanda) mediante `supabase db push` y `supabase db query`.
+- [x] Conceder permisos DML de las tablas al rol `authenticated` (migracion `20261219000003_permisos_roles.sql`).
+- [ ] Crear `.env` local con `EXPO_PUBLIC_SUPABASE_URL` y la clave `anon` del proyecto.
+- [ ] Desplegar la Edge Function `borrar-cuenta` cuando se use desde la app (Fase 4).
 - [ ] Fusionar `feature/esquema-supabase-rls` en `develop` (previa aprobación).
 
 ---
