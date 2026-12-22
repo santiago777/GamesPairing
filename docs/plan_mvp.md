@@ -12,10 +12,12 @@ Criterio de cierre por cada fase/tarea:
 ---
 
 ## Estado actual (22 de diciembre de 2026)
+- **Rama activa:** `feature/autenticacion-rgpd` (creada desde `develop`).
 - **Fases 0 y 1:** completadas y fusionadas en `develop`.
 - **Fase 2:** completada y fusionada en `develop`; verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, región UE `eu-west-1` Irlanda, PostgreSQL 17): 3 migraciones aplicadas y 15/15 aserciones pgTAP correctas.
-- **Fase 3:** implementada en la rama `feature/autenticacion-rgpd` (validación +18, consentimiento RGPD, rutas protegidas y auth por correo/Google/Apple). `lint`, tipos y 28 pruebas correctas; bundles iOS y Android exportados sin errores. Pendiente de probar en dispositivo y configurar proveedores OAuth/URLs en Supabase.
-- **Pendiente inmediato:** configurar Google/Apple y las URLs de redirección en Supabase, probar el flujo en un dispositivo y fusionar `feature/autenticacion-rgpd` en `develop`.
+- **Fase 3:** código completo en `feature/autenticacion-rgpd` (validación +18, consentimiento RGPD, rutas protegidas y auth por correo/Google/Apple). `lint`, tipos y 28 pruebas correctas; bundles iOS y Android exportados sin errores. Configuración de Auth comprobada: correo activado con confirmación obligatoria; Google y Apple aún desactivados en Supabase.
+- **Pendiente inmediato:** configurar proveedores Google/Apple y URL de redirección `gamespairing://auth-callback`, probar el flujo en un dispositivo iOS/Android y fusionar `feature/autenticacion-rgpd` en `develop`.
+- **Siguiente fase:** Fase 4 — Perfil de jugador y ajustes (`feature/perfil-ajustes`), pendiente de planificar/aprobar detalles.
 
 ---
 
@@ -90,8 +92,9 @@ Criterio de cierre por cada fase/tarea:
 - [x] Proteger rutas con Expo Router (`Stack.Protected`) según estado de sesión y registro completo.
 - [x] Añadir traducciones `es.json` / `en.json` y pruebas unitarias/componentes (28 pruebas).
 - [x] Ejecutar lint, tipos, pruebas y exportar bundles de iOS/Android sin errores.
+- [x] Comprobar configuración de Auth en Supabase (correo activo con confirmación; Google y Apple desactivados).
 - [ ] Configurar proveedores Google/Apple y URLs de redirección (`gamespairing://auth-callback`) en Supabase.
-- [ ] Probar el flujo completo en un dispositivo iOS/Android.
+- [ ] Probar el flujo completo en un dispositivo iOS/Android (registro con confirmación de correo, inicio de sesión, consentimiento, cierre de sesión y OAuth cuando esté configurado).
 - [ ] Fusionar `feature/autenticacion-rgpd` en `develop` (previa aprobación).
 
 ---
@@ -138,6 +141,14 @@ Criterio de cierre por cada fase/tarea:
 - [ ] Probar flujo completo extremo a extremo en iOS y Android.
 - [ ] Configurar `eas.json` y revisar variables de entorno (sin secretos en el repo ni `service_role` en la app).
 - [ ] Fusionar `release/0.1.0` en `main` y `develop`, etiquetar versión `v0.1.0` y compilar en EAS (previa aprobación).
+
+---
+
+## Decisiones pendientes antes de Fase 4
+- Confirmar el correo de contacto de privacidad (actualmente `privacidad@gamespairing.app` es un placeholder).
+- Decidir si Apple Sign In entra en el MVP o se deja desactivado hasta contar con cuenta de Apple Developer.
+- Decidir si se desactiva temporalmente la confirmación de correo en Supabase para acelerar las pruebas en dispositivo.
+- Definir cómo se pide la zona aproximada (manual o con permiso de ubicación) en la Fase 4.
 
 ---
 
