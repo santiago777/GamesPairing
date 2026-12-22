@@ -16,8 +16,9 @@ Criterio de cierre por cada fase/tarea:
 - **Fases 0 y 1:** completadas y fusionadas en `develop`.
 - **Fase 2:** completada y fusionada en `develop`; verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, región UE `eu-west-1` Irlanda, PostgreSQL 17): 3 migraciones aplicadas y 15/15 aserciones pgTAP correctas.
 - **Fase 3:** código completo en `feature/autenticacion-rgpd` (validación +18, consentimiento RGPD, rutas protegidas y auth por correo/Google/Apple). `lint`, tipos y 28 pruebas correctas; bundles iOS y Android exportados sin errores. Configuración de Auth comprobada: correo activado con confirmación obligatoria; Google y Apple aún desactivados en Supabase.
+- **Disenos:** exportacion de Google Stitch (7 pantallas, sistema "DadoMatch") organizada en [docs/disenos/README.md](disenos/README.md) y tokens en [docs/disenos/sistema-diseno.md](disenos/sistema-diseno.md). Pendiente decidir marca, fuentes/iconos, tema oscuro y alcance del avatar IA; ver "Pendientes de diseno, marca y producto".
 - **Pendiente inmediato:** configurar proveedores Google/Apple y URL de redirección `gamespairing://auth-callback`, probar el flujo en un dispositivo iOS/Android y fusionar `feature/autenticacion-rgpd` en `develop`.
-- **Siguiente fase:** Fase 4 — Perfil de jugador y ajustes (`feature/perfil-ajustes`), pendiente de planificar/aprobar detalles.
+- **Siguiente fase:** Fase 4 — Perfil de jugador y ajustes (`feature/perfil-ajustes`), pendiente de planificar/aprobar detalles y de decidir los puntos de diseno que afectan al perfil.
 
 ---
 
@@ -101,7 +102,10 @@ Criterio de cierre por cada fase/tarea:
 
 ## Fase 4 — Perfil de jugador y ajustes (`feature/perfil-ajustes`)
 - [ ] Crear rama `feature/perfil-ajustes` desde `develop`.
-- [ ] Construir creación/edición de perfil: apodo, foto, idiomas, tipos de juego (mesa, rol, TCG), juegos favoritos, nivel, modalidad (presencial, online o ambas), disponibilidad y zona aproximada.
+- [ ] Definir tokens del sistema de diseno en `src/compartido/tema/` a partir de `docs/disenos/sistema-diseno.md` (colores claro/oscuro, tipografia, espaciado, radios, sombras y movimiento).
+- [ ] Crear componentes base reutilizables (boton, campo de texto, chip, insignia, tarjeta, avatar y barra inferior) con borde de tinta `2px` y sombra solida.
+- [ ] Alinear las pantallas existentes de autenticacion, consentimiento, politica de privacidad y ajustes con el sistema visual.
+- [ ] Construir creacion/edicion de perfil: apodo, foto, idiomas, tipos de juego (mesa, rol, TCG), juegos favoritos, nivel, modalidad (presencial, online o ambas), disponibilidad y zona aproximada, usando como referencia `docs/disenos/stitch/exportaciones/stitch_tabletop_match_mobile_app/ficha_de_jugador`, `editar_ficha_y_juegos` y `foto_y_avatar_ia`.
 - [ ] Implementar pantalla de ajustes: selector de idioma (`es` / `en`), política de privacidad y **borrado de cuenta desde la app** con confirmación.
 - [ ] Habilitar lectura de perfil en caché cuando no hay conexión y aviso de estado offline.
 - [ ] Añadir traducciones `es.json` / `en.json` y pruebas de formularios, validación y modo offline.
@@ -113,7 +117,7 @@ Criterio de cierre por cada fase/tarea:
 ## Fase 5 — Descubrimiento y filtros (`feature/descubrir-tarjetas`)
 - [ ] Crear rama `feature/descubrir-tarjetas` desde `develop`.
 - [ ] Implementar tarjetas deslizables (gestos de aceptar/descartar y botones accesibles equivalentes).
-- [ ] Implementar filtros por juego/tipo de juego, modalidad, distancia máxima y disponibilidad.
+- [ ] Implementar filtros por juego/tipo de juego, modalidad, distancia máxima y disponibilidad, usando como referencia `explorar`, `filtros_de_b_squeda` y `match_cr_tico`.
 - [ ] Excluir perfiles ya evaluados y bloqueos mutuos; mostrar solo zona aproximada y distancia redondeada.
 - [ ] Detectar y notificar visualmente nuevas coincidencias mutuas.
 - [ ] Añadir traducciones `es.json` / `en.json` y pruebas de filtros, tarjetas y estados vacío/offline.
@@ -124,7 +128,7 @@ Criterio de cierre por cada fase/tarea:
 
 ## Fase 6 — Coincidencias, chat en tiempo real, bloqueo y denuncia (`feature/coincidencias-chat`)
 - [ ] Crear rama `feature/coincidencias-chat` desde `develop`.
-- [ ] Implementar listado de coincidencias mutuas activas.
+- [ ] Implementar listado de coincidencias mutuas activas, usando como referencia `matches_y_chat`.
 - [ ] Implementar chat 1 a 1 con Supabase Realtime (restringido a coincidencias mutuas sin bloqueo).
 - [ ] Mostrar chats en caché local sin conexión + aviso de estado offline (sin sincronización compleja de escrituras).
 - [ ] Implementar flujos obligatorios de **bloquear usuario** y **denunciar usuario/contenido** desde perfil y chat.
@@ -137,7 +141,9 @@ Criterio de cierre por cada fase/tarea:
 ## Fase 7 — Endurecimiento y lanzamiento (`release/0.1.0`)
 - [ ] Crear rama `release/0.1.0` desde `develop`.
 - [ ] Ejecutar auditoría completa: lint, `tsc --noEmit`, todas las pruebas unitarias/componentes y pruebas RLS.
-- [ ] Revisar consistencia de `es.json` y `en.json` (cero textos hardcodeados).
+- [ ] Revisar consistencia de `es.json` y `en.json` (cero textos hardcodeados) y de la marca/nombre definitivo en textos legales y pantallas.
+- [ ] Revisar coherencia visual con el sistema de diseno en todas las pantallas y ambos temas si se incluye el oscuro.
+- [ ] Optimizar el peso del repositorio si los disenos siguen creciendo (convertir capturas/imagenes de `docs/disenos/` a WebP o conservar solo lo necesario).
 - [ ] Probar flujo completo extremo a extremo en iOS y Android.
 - [ ] Configurar `eas.json` y revisar variables de entorno (sin secretos en el repo ni `service_role` en la app).
 - [ ] Fusionar `release/0.1.0` en `main` y `develop`, etiquetar versión `v0.1.0` y compilar en EAS (previa aprobación).
@@ -149,6 +155,45 @@ Criterio de cierre por cada fase/tarea:
 - Decidir si Apple Sign In entra en el MVP o se deja desactivado hasta contar con cuenta de Apple Developer.
 - Decidir si se desactiva temporalmente la confirmación de correo en Supabase para acelerar las pruebas en dispositivo.
 - Definir cómo se pide la zona aproximada (manual o con permiso de ubicación) en la Fase 4.
+- Decidir los puntos de diseno que afectan al perfil: nombre/marca, fuentes/iconos, campos del diseno sin equivalente en BD y alcance del avatar IA (ver seccion siguiente).
+
+---
+
+## Pendientes de diseno, marca y producto (exportacion de Stitch)
+
+Referencia: [docs/disenos/README.md](disenos/README.md) y [docs/disenos/sistema-diseno.md](disenos/sistema-diseno.md).
+
+### Marca y nombre
+- [ ] Decidir el nombre definitivo de la app: el diseno usa **DadoMatch / DADO MATCH** y el proyecto se llama **GamesPairing**. No esta decidido.
+- [ ] Si cambia el nombre, actualizar: textos `comun.nombreApp` y politica de privacidad, `app.json` (`name`, `slug`, `scheme`), identificadores de iOS/Android, URL de redireccion OAuth en Supabase (`gamespairing://auth-callback`), correo de contacto y cualquier mencion en docs.
+- [ ] Decidir si el logo/dado D20 del diseno se convierte en icono y splash de la app (requiere generar/exportar assets).
+
+### Tipografia e iconos (requieren aprobacion para anadir dependencias)
+- [ ] Decidir si se instalan las fuentes de Google del diseno: `Permanent Marker` (titulares), `Truculenta` (texto) y `Spline Sans Mono` (nivel, distancia, horas), por ejemplo con `expo-font` y paquetes `@expo-google-fonts`. Hasta entonces se usan fuentes del sistema.
+- [ ] Decidir el set de iconos para `Material Symbols Outlined` del diseno (por ejemplo `@expo/vector-icons`, `expo-symbols` o iconos propios). Revisar tamano y carga en iOS/Android.
+
+### Componentes y sistema visual
+- [ ] Solicitar a Stitch la sticker sheet `components/` que menciona `dadomatch_design_system.md` (`avatar.html`, `button.html`, `card.html`, `chip.html`, `typography.html`); no viene en el ZIP exportado.
+- [ ] Decidir si el **tema oscuro** (paleta definida en `sistema-diseno.md`) entra en el MVP o queda para despues; no hay capturas disenadas en oscuro.
+- [ ] Definir el boton "Vista previa" de la barra superior del diseno (funcion real o eliminarlo en la implementacion).
+- [ ] Disenar o adaptar las pantallas que no tienen referencia en Stitch: iniciar sesion, registro, consentimiento, politica de privacidad y ajustes.
+
+### Diferencias entre el diseno y la base de datos (requieren aprobacion si se cambia el esquema)
+- [ ] **Clase / Titulo** ("Maga de Sofa", "Paladin de Eurogames") y **Rasgos** ("Cero toxicidad", "Acepto novatos"): no existen columnas para ellos en `perfiles`. Decidir si se anaden (migracion + RLS + tipos) o se eliminan del diseno.
+- [ ] **Juegos que tengo** frente a **Quiero probar**: `juegos_favoritos` no distingue entre ambos. Decidir si se anade un campo/estado o se unifica en una sola lista.
+- [ ] **Nivel numerico** ("Nvl. 18") frente al enum `nivel_jugador` (`principiante`, `intermedio`, `avanzado`). Decidir si se muestra el texto del enum o se cambia el modelo.
+- [ ] **Dias habituales** ("Entre semana", "Vie tarde", "Sabados"...) frente a `disponibilidad text[]`: definir valores cerrados, traduccion y validacion.
+- [ ] Zona aproximada y distancia: formato compacto en monoespaciada (`A 2,4 km` en es / `2.4 km` en en); confirmar redondeo y que nunca se muestre ubicacion exacta.
+- [ ] Voz y terminologia del diseno ("Ficha", "Partidas", "Match", "Echar una partida"): decidir si se usa en es/en y anadir claves de traduccion coherentes.
+
+### Avatar con IA (`foto_y_avatar_ia`)
+- [ ] Decidir si la generacion de avatar doodle con IA entra en el MVP o queda como mejora futura; no esta en el plan ni en la base de datos actual.
+- [ ] Si entra: elegir proveedor de IA y coste, definir consentimiento especifico y actualizar la politica de privacidad (se enviaria una foto del usuario a un tercero), decidir almacenamiento en el bucket privado `avatares`, limites de uso y borrado junto con la cuenta. Requiere aprobacion de dependencias, BD/RLS y Edge Function.
+- [ ] Si no entra: mantener solo subida de foto/avatar desde galeria o camara y retirar la pantalla de avatar IA del alcance del MVP.
+
+### Repositorio y assets
+- [ ] La carpeta `docs/disenos/` ocupa unos 32 MB (ZIP original + imagenes descomprimidas). Decidir si se elimina el ZIP duplicado o se convierten las imagenes a WebP para aligerar el repo.
+- [ ] Revisar que futuras exportaciones de diseno no incluyan secretos, enlaces privados ni datos personales reales antes de commitear.
 
 ---
 
