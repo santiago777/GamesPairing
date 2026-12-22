@@ -3,7 +3,11 @@
 
 begin;
 
-select plan(16);
+-- pgtap se instala dentro de esta transaccion (el rollback final lo deshace)
+create extension if not exists pgtap with schema extensions;
+set local search_path = public, extensions;
+
+select plan(15);
 
 -- Crear usuarios de prueba en auth.users
 insert into auth.users (id, email)
@@ -194,5 +198,5 @@ select is(
   'El bloqueo oculta el perfil en ambos sentidos'
 );
 
-select * from finish();
+select * from finish(true);
 rollback;
