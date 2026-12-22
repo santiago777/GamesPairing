@@ -13,8 +13,9 @@ Criterio de cierre por cada fase/tarea:
 
 ## Estado actual (22 de diciembre de 2026)
 - **Fases 0 y 1:** completadas y fusionadas en `develop`.
-- **Fase 2:** completada en la rama `feature/esquema-supabase-rls` y verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, región UE `eu-west-1` Irlanda, PostgreSQL 17): 3 migraciones aplicadas y 15/15 aserciones pgTAP correctas.
-- **Pendiente inmediato:** fusionar `feature/esquema-supabase-rls` en `develop` (previa aprobación) y crear el `.env` local con la URL y la clave `anon`.
+- **Fase 2:** completada y fusionada en `develop`; verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, región UE `eu-west-1` Irlanda, PostgreSQL 17): 3 migraciones aplicadas y 15/15 aserciones pgTAP correctas.
+- **Fase 3:** implementada en la rama `feature/autenticacion-rgpd` (validación +18, consentimiento RGPD, rutas protegidas y auth por correo/Google/Apple). `lint`, tipos y 28 pruebas correctas; bundles iOS y Android exportados sin errores. Pendiente de probar en dispositivo y configurar proveedores OAuth/URLs en Supabase.
+- **Pendiente inmediato:** configurar Google/Apple y las URLs de redirección en Supabase, probar el flujo en un dispositivo y fusionar `feature/autenticacion-rgpd` en `develop`.
 
 ---
 
@@ -75,20 +76,22 @@ Criterio de cierre por cada fase/tarea:
 - [x] Corregir comprobacion de bloqueos mutuos en RLS mediante funcion `security definer` (`hay_bloqueo_entre`) y ampliar pruebas pgTAP a 15 aserciones.
 - [x] Aplicar migraciones y ejecutar las pruebas pgTAP contra el proyecto Supabase remoto en región UE (`eu-west-1`, Irlanda) mediante `supabase db push` y `supabase db query`.
 - [x] Conceder permisos DML de las tablas al rol `authenticated` (migracion `20261219000003_permisos_roles.sql`).
-- [ ] Crear `.env` local con `EXPO_PUBLIC_SUPABASE_URL` y la clave `anon` del proyecto.
+- [x] Crear `.env` local con `EXPO_PUBLIC_SUPABASE_URL` y la clave pública del proyecto.
 - [ ] Desplegar la Edge Function `borrar-cuenta` cuando se use desde la app (Fase 4).
-- [ ] Fusionar `feature/esquema-supabase-rls` en `develop` (previa aprobación).
+- [x] Fusionar `feature/esquema-supabase-rls` en `develop` (previa aprobación).
 
 ---
 
 ## Fase 3 — Autenticación, verificación +18 y consentimiento RGPD (`feature/autenticacion-rgpd`)
-- [ ] Crear rama `feature/autenticacion-rgpd` desde `develop`.
-- [ ] Implementar inicio de sesión y registro con correo, Google y Apple (Supabase Auth).
-- [ ] Añadir validación obligatoria de fecha de nacimiento (>= 18 años) en el registro (React Hook Form + Zod).
-- [ ] Añadir pantalla de consentimiento RGPD explícito y enlace a política de privacidad, registrando aceptación.
-- [ ] Proteger rutas con Expo Router según estado de sesión y registro completo.
-- [ ] Añadir traducciones `es.json` / `en.json` y pruebas unitarias/componentes.
-- [ ] Ejecutar lint, tipos, pruebas y verificar en iOS/Android.
+- [x] Crear rama `feature/autenticacion-rgpd` desde `develop`.
+- [x] Implementar inicio de sesión y registro con correo, Google y Apple (Supabase Auth). Código listo; faltan credenciales de Google/Apple en el panel de Supabase.
+- [x] Añadir validación obligatoria de fecha de nacimiento (>= 18 años) en el registro (React Hook Form + Zod).
+- [x] Añadir pantalla de consentimiento RGPD explícito y enlace a política de privacidad, registrando aceptación en `consentimientos_rgpd`.
+- [x] Proteger rutas con Expo Router (`Stack.Protected`) según estado de sesión y registro completo.
+- [x] Añadir traducciones `es.json` / `en.json` y pruebas unitarias/componentes (28 pruebas).
+- [x] Ejecutar lint, tipos, pruebas y exportar bundles de iOS/Android sin errores.
+- [ ] Configurar proveedores Google/Apple y URLs de redirección (`gamespairing://auth-callback`) en Supabase.
+- [ ] Probar el flujo completo en un dispositivo iOS/Android.
 - [ ] Fusionar `feature/autenticacion-rgpd` en `develop` (previa aprobación).
 
 ---
