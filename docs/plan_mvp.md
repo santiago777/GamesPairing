@@ -12,6 +12,7 @@ Criterio de cierre por cada fase/tarea:
 ---
 
 ## Estado actual (22 de diciembre de 2026)
+- **Punto de continuacion:** rama `feature/autenticacion-rgpd` con el arbol limpio; disenos de Stitch organizados en `docs/disenos/` y plan actualizado. Repo local sin remoto configurado (`git remote -v` vacio): el push esta pendiente de anadir la URL del repositorio.
 - **Rama activa:** `feature/autenticacion-rgpd` (creada desde `develop`).
 - **Fases 0 y 1:** completadas y fusionadas en `develop`.
 - **Fase 2:** completada y fusionada en `develop`; verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, región UE `eu-west-1` Irlanda, PostgreSQL 17): 3 migraciones aplicadas y 15/15 aserciones pgTAP correctas.
