@@ -37,14 +37,18 @@ Criterio de cierre por cada fase/tarea:
 ---
 
 ## Fase 2 — Base de datos, Supabase (UE), RLS y RGPD (`feature/esquema-supabase-rls`)
-- [ ] Obtener aprobación para crear/aplicar esquema de BD, RLS y proyecto Supabase en región UE.
-- [ ] Crear rama `feature/esquema-supabase-rls` desde `develop`.
-- [ ] Definir migraciones en `supabase/migrations/` (identificadores en español sin tildes ni `ñ`): `perfiles`, `juegos_favoritos`, `interacciones`, `coincidencias`, `mensajes`, `bloqueos`, `denuncias`, `consentimientos_rgpd`.
-- [ ] Configurar almacenamiento de avatares en Supabase Storage con políticas de acceso.
-- [ ] Implementar modelo de ubicación privada: guardar solo zona aproximada / referencia imprecisa y exponer únicamente nombre de zona y distancia redondeada.
-- [ ] Activar Row Level Security (RLS) en todas las tablas.
-- [ ] Escribir y ejecutar pruebas automatizadas de políticas RLS (aislamiento, bloqueos, chat solo con coincidencia mutua).
-- [ ] Implementar Edge Function de borrado completo de cuenta (con `service_role` solo en servidor).
+- [x] Obtener aprobación para crear el esquema de BD y RLS en local.
+- [x] Crear rama `feature/esquema-supabase-rls` desde `develop`.
+- [x] Definir migraciones en `supabase/migrations/` (identificadores en español sin tildes ni `ñ`): `perfiles`, `datos_privados_usuario`, `ubicaciones_aproximadas`, `juegos_favoritos`, `interacciones`, `coincidencias`, `mensajes`, `bloqueos`, `denuncias`, `consentimientos_rgpd`.
+- [x] Configurar bucket privado `avatares` en Supabase Storage con políticas de acceso (upsert con `INSERT` + `SELECT` + `UPDATE`).
+- [x] Implementar modelo de ubicación privada: guardar solo celda aproximada redondeada y exponer únicamente `zona_aproximada` y `distancia_km_redondeada` mediante `buscar_perfiles_descubrir`.
+- [x] Activar Row Level Security (RLS) en todas las tablas con `TO authenticated` y `(select auth.uid())`.
+- [x] Escribir suite de pruebas pgTAP de políticas RLS (`supabase/tests/rls_pruebas.sql`).
+- [x] Implementar Edge Function de borrado completo de cuenta (`supabase/functions/borrar-cuenta/index.ts`, con `service_role` solo en servidor).
+- [x] Crear tipos TypeScript estrictos en `src/compartido/tipos/base-datos.ts`.
+- [x] Corregir comprobacion de bloqueos mutuos en RLS mediante funcion `security definer` (`hay_bloqueo_entre`) y ampliar pruebas pgTAP a 16 aserciones.
+- [ ] Instalar Supabase CLI y Docker (no disponibles en la maquina actual).
+- [ ] Crear proyecto Supabase en región UE, aplicar migraciones y ejecutar `supabase test db` (pruebas RLS).
 - [ ] Fusionar `feature/esquema-supabase-rls` en `develop` (previa aprobación).
 
 ---
