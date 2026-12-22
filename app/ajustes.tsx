@@ -1,6 +1,13 @@
+import { Link } from 'expo-router';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { BotonPrincipal } from '@/funciones/autenticacion/componentes/boton-principal';
+import {
+  cerrarSesion,
+  claveErrorDesdeDesconocido,
+} from '@/funciones/autenticacion/servicios/autenticacion';
 import { useAlmacenAjustes } from '@/compartido/estado/almacen-ajustes';
 import type { PreferenciaIdioma } from '@/i18n/configuracion';
 
@@ -21,6 +28,20 @@ export default function AjustesScreen() {
   const establecerPreferenciaIdioma = useAlmacenAjustes(
     (estado) => estado.establecerPreferenciaIdioma,
   );
+  const [cerrandoSesion, setCerrandoSesion] = useState(false);
+  const [errorGeneral, setErrorGeneral] = useState<string | null>(null);
+
+  const salir = async () => {
+    setErrorGeneral(null);
+    setCerrandoSesion(true);
+    try {
+      await cerrarSesion();
+    } catch (error) {
+      setErrorGeneral(claveErrorDesdeDesconocido(error));
+    } finally {
+      setCerrandoSesion(false);
+    }
+  };
 
   return (
     <View style={estilos.contenedor}>
@@ -45,6 +66,31 @@ export default function AjustesScreen() {
           );
         })}
       </View>
+
+      <Text style={estilos.seccion}>{t('ajustes.cuenta')}</Text>
+      {errorGeneral ? (
+        <Text style={estilos.error} accessibilityRole="alert">
+          {t(errorGeneral)}
+        </Text>
+      ) : null}
+
+      <Link href="/politica-privacidad" asChild>
+        <Pressable accessibilityRole="link" testID="enlace-politica-ajustes">
+          <Text style={estilos.enlace}>{t('ajustes.politicaPrivacidad')}</Text>
+        </Pressable>
+      </Link>
+
+      <BotonPrincipal
+        titulo={
+          cerrandoSesion ? t('ajustes.cerrandoSesion') : t('ajustes.cerrarSesion')
+        }
+        onPress={() => {
+          void salir();
+        }}
+        variante="secundario"
+        cargando={cerrandoSesion}
+        testID="boton-cerrar-sesion-ajustes"
+      />
     </View>
   );
 }
@@ -60,6 +106,7 @@ const estilos = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: '#111827',
+    marginTop: 8,
   },
   listaOpciones: {
     gap: 10,
@@ -83,5 +130,15 @@ const estilos = StyleSheet.create({
   textoOpcionActiva: {
     color: '#1D4ED8',
     fontWeight: '600',
+  },
+  enlace: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: '#1D4ED8',
+    paddingVertical: 6,
+  },
+  error: {
+    fontSize: 13,
+    color: '#DC2626',
   },
 });

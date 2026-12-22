@@ -16,13 +16,113 @@
   "inicio": {
     "titulo": "Encuentra con quién jugar",
     "subtitulo": "Juegos de mesa, rol y TCG cerca de ti u online.",
-    "estadoBase": "Base del proyecto lista para comenzar el MVP."
+    "estadoBase": "Base del proyecto lista para comenzar el MVP.",
+    "saludo": "Hola, {{apodo}}. ¿A qué jugamos hoy?"
   },
   "ajustes": {
     "titulo": "Ajustes",
     "idioma": "Idioma",
     "idiomaAutomatico": "Automático (dispositivo)",
     "idiomaEspanol": "Español",
-    "idiomaIngles": "Inglés"
+    "idiomaIngles": "Inglés",
+    "cuenta": "Cuenta",
+    "politicaPrivacidad": "Política de privacidad",
+    "cerrarSesion": "Cerrar sesión",
+    "cerrandoSesion": "Cerrando sesión..."
+  },
+  "autenticacion": {
+    "iniciarSesion": {
+      "titulo": "Inicia sesión",
+      "subtitulo": "Vuelve a tus partidas y coincidencias.",
+      "correo": "Correo electrónico",
+      "password": "Contraseña",
+      "entrar": "Entrar",
+      "entrando": "Entrando...",
+      "sinCuenta": "¿No tienes cuenta?",
+      "crearCuenta": "Crear cuenta",
+      "oContinuaCon": "O continúa con"
+    },
+    "proveedores": {
+      "google": "Continuar con Google",
+      "apple": "Continuar con Apple"
+    },
+    "registro": {
+      "titulo": "Crea tu cuenta",
+      "subtitulo": "Solo para mayores de 18 años.",
+      "apodo": "Apodo",
+      "correo": "Correo electrónico",
+      "password": "Contraseña",
+      "confirmarPassword": "Repite la contraseña",
+      "fechaNacimiento": "Fecha de nacimiento",
+      "fechaAyuda": "Formato AAAA-MM-DD. Debes tener al menos 18 años.",
+      "fechaPlaceholder": "AAAA-MM-DD",
+      "crearCuenta": "Continuar",
+      "creandoCuenta": "Creando cuenta...",
+      "yaTienesCuenta": "¿Ya tienes cuenta?",
+      "iniciarSesion": "Inicia sesión",
+      "correoEnviadoTitulo": "Revisa tu correo",
+      "correoEnviadoTexto": "Te hemos enviado un enlace para confirmar tu cuenta. Después, inicia sesión para terminar el registro.",
+      "irAIniciarSesion": "Ir a iniciar sesión"
+    },
+    "consentimiento": {
+      "titulo": "Antes de empezar",
+      "subtitulo": "Completa estos datos para terminar tu registro.",
+      "apodo": "Apodo",
+      "fechaNacimiento": "Fecha de nacimiento",
+      "fechaAyuda": "Formato AAAA-MM-DD. Debes tener al menos 18 años.",
+      "fechaPlaceholder": "AAAA-MM-DD",
+      "textoConsentimiento": "Para usar GamesPairing tratamos tus datos mínimos: correo, apodo, fecha de nacimiento (solo para comprobar que eres mayor de 18 años), zona aproximada, gustos de juego y mensajes. No mostramos tu ubicación exacta y puedes borrar tu cuenta cuando quieras.",
+      "acepto": "He leído y acepto la política de privacidad y el tratamiento de mis datos descrito.",
+      "leerPolitica": "Leer política de privacidad",
+      "aceptarYContinuar": "Aceptar y continuar",
+      "guardando": "Guardando...",
+      "cerrarSesion": "Cerrar sesión",
+      "errorSesion": "Tu sesión ha caducado. Vuelve a iniciar sesión."
+    },
+    "errores": {
+      "generico": "No se pudo completar la operación. Inténtalo de nuevo.",
+      "credencialesInvalidas": "Correo o contraseña incorrectos.",
+      "correoRegistrado": "Ya existe una cuenta con ese correo.",
+      "correoNoConfirmado": "Debes confirmar tu correo antes de iniciar sesión.",
+      "passwordDebil": "La contraseña es demasiado débil.",
+      "demasiadosIntentos": "Demasiados intentos. Espera un momento y vuelve a probar.",
+      "sinConexion": "No hay conexión a internet. Inténtalo de nuevo.",
+      "oauth": "No se pudo iniciar sesión con ese proveedor.",
+      "guardarRegistro": "No se pudieron guardar tus datos. Inténtalo de nuevo.",
+      "verificarRegistro": "No se pudo comprobar tu registro. Inténtalo de nuevo.",
+      "apodo": "El apodo debe tener entre 2 y 30 caracteres.",
+      "correo": "Introduce un correo electrónico válido.",
+      "password": "La contraseña debe tener entre 8 y 72 caracteres.",
+      "passwordObligatoria": "Introduce tu contraseña.",
+      "confirmarPassword": "Repite tu contraseña.",
+      "passwordNoCoincide": "Las contraseñas no coinciden.",
+      "fecha": "Introduce una fecha válida con formato AAAA-MM-DD.",
+      "menorEdad": "Debes ser mayor de 18 años para registrarte.",
+      "consentimiento": "Debes aceptar la política de privacidad para continuar.",
+      "sinConfiguracion": "La aplicación no está configurada con Supabase. Revisa el archivo .env."
+    }
+  },
+  "politicaPrivacidad": {
+    "titulo": "Política de privacidad",
+    "actualizado": "Última actualización: diciembre de 2026",
+    "intro": "En GamesPairing tratamos los mínimos datos posibles para ayudarte a encontrar gente con la que jugar. Esta política explica qué datos usamos y cómo puedes controlarlos.",
+    "secciones": {
+      "responsableTitulo": "Responsable",
+      "responsableTexto": "GamesPairing es la responsable del tratamiento de los datos que proporcionas en la aplicación.",
+      "datosTitulo": "Datos que tratamos",
+      "datosTexto": "Correo electrónico, apodo, foto de perfil, idiomas, fecha de nacimiento (solo para verificar que eres mayor de 18 años), zona aproximada, preferencias de juego, disponibilidad, interacciones y mensajes.",
+      "finalidadTitulo": "Para qué los usamos",
+      "finalidadTexto": "Crear tu cuenta, verificarte como mayor de 18 años, mostrar perfiles compatibles con zona aproximada y distancia redondeada, gestionar coincidencias y chats, bloquear o denunciar usuarios y cumplir nuestras obligaciones legales.",
+      "baseTitulo": "Base legal",
+      "baseTexto": "Tu consentimiento explícito al registrarte y la ejecución del servicio que solicitas. Puedes retirar el consentimiento borrando tu cuenta desde la app.",
+      "conservacionTitulo": "Conservación",
+      "conservacionTexto": "Conservamos tus datos mientras tu cuenta esté activa. Al borrar la cuenta eliminamos tu perfil, datos privados, ubicación, mensajes y archivos asociados.",
+      "derechosTitulo": "Tus derechos",
+      "derechosTexto": "Puedes acceder, rectificar, suprimir, portar o limitar el tratamiento de tus datos. El borrado de cuenta está disponible desde la propia app y también puedes escribirnos para ejercer tus derechos.",
+      "seguridadTitulo": "Seguridad",
+      "seguridadTexto": "Aplicamos control de acceso por filas en la base de datos, cifrado en tránsito y almacenamiento privado de avatares. La base de datos está alojada en la Unión Europea y nunca mostramos tu ubicación exacta.",
+      "contactoTitulo": "Contacto",
+      "contactoTexto": "Para cualquier duda sobre privacidad puedes escribir a privacidad@gamespairing.app."
+    }
   }
 }

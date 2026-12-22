@@ -16,13 +16,113 @@
   "inicio": {
     "titulo": "Find people to play with",
     "subtitulo": "Board games, RPGs, and TCGs nearby or online.",
-    "estadoBase": "Project foundation ready for the MVP."
+    "estadoBase": "Project foundation ready for the MVP.",
+    "saludo": "Hi, {{apodo}}. What are we playing today?"
   },
   "ajustes": {
     "titulo": "Settings",
     "idioma": "Language",
     "idiomaAutomatico": "Automatic (device)",
     "idiomaEspanol": "Spanish",
-    "idiomaIngles": "English"
+    "idiomaIngles": "English",
+    "cuenta": "Account",
+    "politicaPrivacidad": "Privacy policy",
+    "cerrarSesion": "Sign out",
+    "cerrandoSesion": "Signing out..."
+  },
+  "autenticacion": {
+    "iniciarSesion": {
+      "titulo": "Sign in",
+      "subtitulo": "Get back to your games and matches.",
+      "correo": "Email",
+      "password": "Password",
+      "entrar": "Sign in",
+      "entrando": "Signing in...",
+      "sinCuenta": "Don't have an account?",
+      "crearCuenta": "Create account",
+      "oContinuaCon": "Or continue with"
+    },
+    "proveedores": {
+      "google": "Continue with Google",
+      "apple": "Continue with Apple"
+    },
+    "registro": {
+      "titulo": "Create your account",
+      "subtitulo": "Adults 18+ only.",
+      "apodo": "Nickname",
+      "correo": "Email",
+      "password": "Password",
+      "confirmarPassword": "Repeat password",
+      "fechaNacimiento": "Date of birth",
+      "fechaAyuda": "Format YYYY-MM-DD. You must be at least 18 years old.",
+      "fechaPlaceholder": "YYYY-MM-DD",
+      "crearCuenta": "Continue",
+      "creandoCuenta": "Creating account...",
+      "yaTienesCuenta": "Already have an account?",
+      "iniciarSesion": "Sign in",
+      "correoEnviadoTitulo": "Check your email",
+      "correoEnviadoTexto": "We sent you a link to confirm your account. Then sign in to finish registration.",
+      "irAIniciarSesion": "Go to sign in"
+    },
+    "consentimiento": {
+      "titulo": "Before we start",
+      "subtitulo": "Complete these details to finish registration.",
+      "apodo": "Nickname",
+      "fechaNacimiento": "Date of birth",
+      "fechaAyuda": "Format YYYY-MM-DD. You must be at least 18 years old.",
+      "fechaPlaceholder": "YYYY-MM-DD",
+      "textoConsentimiento": "To use GamesPairing we process minimal data: email, nickname, date of birth (only to verify you are over 18), approximate area, game preferences and messages. We never show your exact location and you can delete your account whenever you want.",
+      "acepto": "I have read and accept the privacy policy and the data processing described.",
+      "leerPolitica": "Read privacy policy",
+      "aceptarYContinuar": "Accept and continue",
+      "guardando": "Saving...",
+      "cerrarSesion": "Sign out",
+      "errorSesion": "Your session has expired. Please sign in again."
+    },
+    "errores": {
+      "generico": "The operation could not be completed. Please try again.",
+      "credencialesInvalidas": "Incorrect email or password.",
+      "correoRegistrado": "An account with that email already exists.",
+      "correoNoConfirmado": "You must confirm your email before signing in.",
+      "passwordDebil": "The password is too weak.",
+      "demasiadosIntentos": "Too many attempts. Please wait and try again.",
+      "sinConexion": "No internet connection. Please try again.",
+      "oauth": "Could not sign in with that provider.",
+      "guardarRegistro": "Your data could not be saved. Please try again.",
+      "verificarRegistro": "Your registration could not be checked. Please try again.",
+      "apodo": "Nickname must be between 2 and 30 characters.",
+      "correo": "Enter a valid email address.",
+      "password": "Password must be between 8 and 72 characters.",
+      "passwordObligatoria": "Enter your password.",
+      "confirmarPassword": "Repeat your password.",
+      "passwordNoCoincide": "Passwords do not match.",
+      "fecha": "Enter a valid date with format YYYY-MM-DD.",
+      "menorEdad": "You must be 18 or older to sign up.",
+      "consentimiento": "You must accept the privacy policy to continue.",
+      "sinConfiguracion": "The app is not configured with Supabase. Check the .env file."
+    }
+  },
+  "politicaPrivacidad": {
+    "titulo": "Privacy policy",
+    "actualizado": "Last updated: December 2026",
+    "intro": "At GamesPairing we process as little data as possible to help you find people to play with. This policy explains what data we use and how you can control it.",
+    "secciones": {
+      "responsableTitulo": "Controller",
+      "responsableTexto": "GamesPairing is the controller of the data you provide in the application.",
+      "datosTitulo": "Data we process",
+      "datosTexto": "Email, nickname, profile photo, languages, date of birth (only to verify you are over 18), approximate area, game preferences, availability, interactions and messages.",
+      "finalidadTitulo": "How we use it",
+      "finalidadTexto": "To create your account, verify you are over 18, show compatible profiles with approximate area and rounded distance, manage matches and chats, block or report users and meet our legal obligations.",
+      "baseTitulo": "Legal basis",
+      "baseTexto": "Your explicit consent when signing up and the performance of the service you request. You can withdraw consent by deleting your account in the app.",
+      "conservacionTitulo": "Retention",
+      "conservacionTexto": "We keep your data while your account is active. When you delete your account we remove your profile, private data, location, messages and associated files.",
+      "derechosTitulo": "Your rights",
+      "derechosTexto": "You can access, rectify, erase, port or restrict the processing of your data. Account deletion is available in the app and you can also contact us to exercise your rights.",
+      "seguridadTitulo": "Security",
+      "seguridadTexto": "We enforce row level security on the database, encryption in transit and private avatar storage. The database is hosted in the European Union and we never show your exact location.",
+      "contactoTitulo": "Contact",
+      "contactoTexto": "For any privacy questions you can email privacidad@gamespairing.app."
+    }
   }
 }
