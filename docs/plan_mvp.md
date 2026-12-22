@@ -46,9 +46,9 @@ Criterio de cierre por cada fase/tarea:
 - [x] Escribir suite de pruebas pgTAP de políticas RLS (`supabase/tests/rls_pruebas.sql`).
 - [x] Implementar Edge Function de borrado completo de cuenta (`supabase/functions/borrar-cuenta/index.ts`, con `service_role` solo en servidor).
 - [x] Crear tipos TypeScript estrictos en `src/compartido/tipos/base-datos.ts`.
-- [x] Corregir comprobacion de bloqueos mutuos en RLS mediante funcion `security definer` (`hay_bloqueo_entre`) y ampliar pruebas pgTAP a 16 aserciones.
-- [ ] Instalar Supabase CLI y Docker (no disponibles en la maquina actual).
-- [ ] Crear proyecto Supabase en región UE, aplicar migraciones y ejecutar `supabase test db` (pruebas RLS).
+- [x] Corregir comprobacion de bloqueos mutuos en RLS mediante funcion `security definer` (`hay_bloqueo_entre`) y ampliar pruebas pgTAP a 15 aserciones.
+- [x] Aplicar migraciones y ejecutar las pruebas pgTAP contra el proyecto Supabase remoto en región UE (`eu-west-1`, Irlanda) mediante `supabase db push` y `supabase db query`.
+- [x] Conceder permisos DML de las tablas al rol `authenticated` (migracion `20261219000003_permisos_roles.sql`).
 - [ ] Fusionar `feature/esquema-supabase-rls` en `develop` (previa aprobación).
 
 ---
