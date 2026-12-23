@@ -1,0 +1,420 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorar — DadoMatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper-warm': '#FAF5EB',
+        'ink': '#251916',
+        'tag-rol': '#EDE9FE',
+        'tag-board': '#FEF3C7',
+        'tag-tcg': '#CCFBF1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#A6331B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C84B31',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#8C4D3F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEAD9B',
+        'light-on-secondary-container': '#793E31',
+        'light-tertiary': '#00647D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007F9D',
+        'light-on-tertiary-container': '#FAFDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251916',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#ECD5D0',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EE',
+        'light-surface-container': '#FFE9E5',
+        'light-surface-container-high': '#FBE3DE',
+        'light-surface-container-highest': '#F5DDD9',
+        'light-on-surface': '#251916',
+        'light-surface-variant': '#FDDBD4',
+        'light-on-surface-variant': '#58413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB9',
+        'light-inverse-surface': '#3B2D2A',
+        'light-inverse-on-surface': '#FFEDE9',
+        'light-inverse-primary': '#FFB4A4',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640D00',
+        'dark-primary-container': '#C84B31',
+        'dark-on-primary-container': '#FFFBFF',
+        'dark-secondary': '#FFB4A4',
+        'dark-on-secondary': '#532116',
+        'dark-secondary-container': '#72392C',
+        'dark-on-secondary-container': '#F4A493',
+        'dark-tertiary': '#77D2F3',
+        'dark-on-tertiary': '#003544',
+        'dark-tertiary-container': '#007F9D',
+        'dark-on-tertiary-container': '#FAFDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C110E',
+        'dark-on-background': '#F5DDD9',
+        'dark-surface': '#1C110E',
+        'dark-surface-dim': '#1C110E',
+        'dark-surface-bright': '#443633',
+        'dark-surface-container-lowest': '#160B09',
+        'dark-surface-container-low': '#251916',
+        'dark-surface-container': '#291D1A',
+        'dark-surface-container-high': '#342724',
+        'dark-surface-container-highest': '#40312E',
+        'dark-on-surface': '#F5DDD9',
+        'dark-surface-variant': '#58413C',
+        'dark-on-surface-variant': '#E0BFB9',
+        'dark-outline': '#A78A84',
+        'dark-outline-variant': '#58413C',
+        'dark-inverse-surface': '#F5DDD9',
+        'dark-inverse-on-surface': '#3B2D2A',
+        'dark-inverse-primary': '#AA361E',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Permanent Marker"', 'sans-serif'],
+        'headline': ['"Permanent Marker"', 'sans-serif'],
+        'title': ['"Truculenta"', 'sans-serif'],
+        'body': ['"Truculenta"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'card-enter': '240ms',
+        'card-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-enter': '0ms',
+        'card-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Truculenta:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .doodle-shadow { box-shadow: 3px 3px 0px #251916; }
+    .doodle-shadow-sm { box-shadow: 2px 2px 0px #251916; }
+    .doodle-press:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #251916; }
+    .doodle-press-sm:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 1px 1px 0px #251916; }
+  </style>
+</head>
+<body class="bg-paper-warm text-ink antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-paper-warm flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar (Structured Emblem-and-Pill Top Bar — Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-paper-warm border-b-2 border-ink px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary border-2 border-ink doodle-shadow-sm flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <polyline points="12 2 12 12 21 7"></polyline>
+            <polyline points="12 12 3 7"></polyline>
+            <polyline points="12 12 12 22"></polyline>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-md text-ink tracking-normal" data-design-text-token="headline-md">DadoMatch</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-ink border-2 border-ink doodle-shadow-sm doodle-press-sm transition-transform duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Vista previa</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ajustes de cuenta" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest text-ink border-2 border-ink doodle-shadow-sm doodle-press-sm transition-transform duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Discovery Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Category & Modality Filter Row -->
+      <section aria-label="Filtros de búsqueda" class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" data-filter="all" aria-pressed="true" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border-2 border-ink doodle-shadow-sm font-body text-label-lg">
+          <span data-design-text-token="label-lg">Todos</span>
+        </button>
+        <button type="button" data-filter="rol" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-tag-rol text-ink border-2 border-ink doodle-shadow-sm font-body text-label-lg">
+          <span data-design-text-token="label-lg">Rol</span>
+        </button>
+        <button type="button" data-filter="mesa" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-tag-board text-ink border-2 border-ink doodle-shadow-sm font-body text-label-lg">
+          <span data-design-text-token="label-lg">Mesa</span>
+        </button>
+        <button type="button" data-filter="tcg" aria-pressed="false" class="filter-chip inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-tag-tcg text-ink border-2 border-ink doodle-shadow-sm font-body text-label-lg">
+          <span data-design-text-token="label-lg">TCG</span>
+        </button>
+      </section>
+
+      <!-- Swipe Card Stack -->
+      <section aria-label="Tarjetas de jugadores" class="relative flex flex-col gap-gutter-md">
+
+        <!-- Peeking Next Card Behind -->
+        <div class="mx-gutter-sm h-4 bg-light-surface-container rounded-t-lg border-t-2 border-x-2 border-ink -mb-6" aria-hidden="true"></div>
+
+        <!-- Active Player Swipe Card -->
+        <!-- COMPONENT: card-elevated -->
+        <article id="swipe-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest rounded-lg border-2 border-ink doodle-shadow overflow-hidden flex flex-col transition-transform duration-card-enter ease-card-enter">
+          <!-- Character Illustration Header -->
+          <div class="relative h-60 bg-light-surface-container-low border-b-2 border-ink">
+            <img id="card-avatar" src="images/image_1.png" alt="Ilustración doodle de Marcos con casco de cartón y meeples" class="w-full h-full object-cover">
+            <span id="card-distance" class="absolute top-3 left-3 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-paper-warm border-2 border-ink font-label text-label-sm text-ink" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">location_on</span>
+              A 1,8 km · Presencial + Online
+            </span>
+            <span id="card-class" class="absolute bottom-3 right-3 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border-2 border-ink font-label text-label-sm text-ink" data-design-text-token="label-sm">
+              Nvl. 18 · Paladín de Eurogames
+            </span>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <h1 id="card-name" class="font-headline text-headline-lg-mobile text-ink" data-design-text-token="headline-lg-mobile">
+                Marcos &#34;Escudo&#34;, 29
+              </h1>
+              <svg viewBox="0 0 180 10" class="w-36 h-2.5 text-light-primary -mt-1" fill="none" aria-hidden="true">
+                <path d="M2 7C45 2 115 2 178 6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"></path>
+              </svg>
+            </div>
+
+            <p id="card-bio" class="font-body text-body-md text-ink text-pretty" data-design-text-token="body-md">
+              Fan de los juegos asimétricos y los one-shots de humor. Siempre pongo la mesa grande y café recién hecho.
+            </p>
+
+            <!-- Juegos que tiene -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                Juegos que tiene:
+              </span>
+              <div id="card-owned" class="flex flex-wrap gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tag-rol text-ink border-2 border-ink font-body text-label-lg" data-design-text-token="label-lg">
+                  Rol · Pathfinder 2e
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tag-board text-ink border-2 border-ink font-body text-label-lg" data-design-text-token="label-lg">
+                  Mesa · Scythe
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tag-tcg text-ink border-2 border-ink font-body text-label-lg" data-design-text-token="label-lg">
+                  TCG · Lorcana
+                </span>
+              </div>
+            </div>
+
+            <!-- Quiere probar -->
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t-2 border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                Quiere probar:
+              </span>
+              <p id="card-wishlist" class="font-body text-body-md text-ink" data-design-text-token="body-md">
+                Dune: Imperium · Cthulhu: Death May Die
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Match Toast Banner (Hidden by default) -->
+        <div id="match-toast" hidden class="bg-light-primary text-light-on-primary rounded-md border-2 border-ink doodle-shadow p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">casino</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">¡Tirada crítica! Match enviado</span>
+          </div>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">20 NAT</span>
+        </div>
+
+        <!-- Swipe Action Controls -->
+        <div class="flex items-center justify-center gap-gutter-lg pt-gutter-xs">
+          <button id="btn-pass" data-component-id="button-icon-pass" data-component-type="button" data-component-variant="icon" type="button" aria-label="Pasar jugador" class="w-14 h-14 rounded-full bg-light-surface-container-lowest text-ink border-2 border-ink doodle-shadow doodle-press flex items-center justify-center transition-transform duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="material-symbols-outlined text-headline-lg-mobile" aria-hidden="true">close</span>
+          </button>
+
+          <button id="btn-undo" data-component-id="button-icon-undo" data-component-type="button" data-component-variant="icon" type="button" aria-label="Deshacer último swipe" class="w-11 h-11 rounded-full bg-light-surface-container-low text-ink border-2 border-ink doodle-shadow-sm doodle-press-sm flex items-center justify-center transition-transform duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">undo</span>
+          </button>
+
+          <button id="btn-super" data-component-id="button-icon-super" data-component-type="button" data-component-variant="icon" type="button" aria-label="Enviar dado crítico" class="w-11 h-11 rounded-full bg-tag-board text-ink border-2 border-ink doodle-shadow-sm doodle-press-sm flex items-center justify-center transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          </button>
+
+          <button id="btn-like" data-component-id="button-icon-like" data-component-type="button" data-component-variant="icon" type="button" aria-label="Hacer match para jugar" class="w-14 h-14 rounded-full bg-light-primary text-light-on-primary border-2 border-ink doodle-shadow doodle-press flex items-center justify-center transition-transform duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <span class="material-symbols-outlined text-headline-lg-mobile" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Shell Parity) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-paper-warm border-t-2 border-ink px-page-margin py-gutter-sm grid grid-cols-3 gap-gutter-sm">
+      <a href="#explorar" aria-current="page" class="flex flex-col items-center justify-center py-gutter-xs rounded-full bg-light-primary text-light-on-primary border-2 border-ink doodle-shadow-sm">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">playing_cards</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Explorar</span>
+      </a>
+
+      <a href="#matches" class="relative flex flex-col items-center justify-center py-gutter-xs rounded-full text-ink hover:bg-light-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forum</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Matches</span>
+        <span class="absolute top-1 right-6 px-gutter-xs rounded-full bg-light-primary text-light-on-primary border border-ink font-label text-label-sm" data-design-text-token="label-sm">3</span>
+      </a>
+
+      <a href="../ficha-jugador/FichaDeJugador.html" class="flex flex-col items-center justify-center py-gutter-xs rounded-full text-ink hover:bg-light-surface-container-low transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Mi Ficha</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="a40c2f4fb5a50173===../../images/avatar_player_paladin.jpg|||6cd5d510afa315ca===../../images/avatar_player_rogue.jpg">
+    (function () {
+      var players = [
+        {
+          name: 'Marcos "Escudo", 29',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBTfA-SqGRJat_rkp53dI-vny7vJ4V5nXAdhOjAjIgQpJfAvUf4QY28FZ9Z0BAt-YKVKwDsN_JVDjO0RJWwhe1n5TC3cNRxTR2rgrKZwC04jhHmtTysgeikPuiBMedAsmGeZ6FN0sETkfit5eSvh0nwFKqCNganXaVfIHglP1T6_ujFBU8yupNfxT26pllVKU-jd-cDf6fIV6Y3NxnJ1iwO4f-tCjRkcVgpQO-ZEaMEUqRXA8CSeL7boACtQdC1',
+          distance: 'A 1,8 km · Presencial + Online',
+          roleClass: 'Nvl. 18 · Paladín de Eurogames',
+          bio: 'Fan de los juegos asimétricos y los one-shots de humor. Siempre pongo la mesa grande y café recién hecho.',
+          owned: [
+            { label: 'Rol · Pathfinder 2e', bg: 'bg-tag-rol' },
+            { label: 'Mesa · Scythe', bg: 'bg-tag-board' },
+            { label: 'TCG · Lorcana', bg: 'bg-tag-tcg' }
+          ],
+          wishlist: 'Dune: Imperium · Cthulhu: Death May Die'
+        },
+        {
+          name: 'Sara "Sombra", 24',
+          avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCBnbscYos3clWCprjRu1KaB37pxo6NuFrm7qpzwaoBDmwFyTZm7oT4Zwz55H83o2dLZhphXwEKzbbxnPBsCv7dFSK81LnvZ0TrVm4I4ksH__tR_xwDREy9Uw-o_4-Sk5cQoj-0GH-crgnU9jUa4i4R5ifCRZVnm_BvDaCSsWCnox3C4XNu1KjaQa3Jap-EAlCDq7DO9T5Ih0nelRQayQjb0tLCVykH7XsKMfrQtExARPS_ikzvFc29Vu0ZAhE',
+          distance: 'Online · Discord / Tabletop',
+          roleClass: 'Nvl. 11 · Pícara de Cartas',
+          bio: 'Busco gente para echar partidas rápidas de Commander entre semana y campañas cortas de misterio los domingos.',
+          owned: [
+            { label: 'TCG · Magic Commander', bg: 'bg-tag-tcg' },
+            { label: 'Rol · Call of Cthulhu', bg: 'bg-tag-rol' },
+            { label: 'Mesa · Azul', bg: 'bg-tag-board' }
+          ],
+          wishlist: 'Root · Flesh and Blood'
+        }
+      ];
+
+      var currentIdx = 0;
+      var toast = document.getElementById('match-toast');
+
+      function renderPlayer(idx) {
+        var p = players[idx % players.length];
+        document.getElementById('card-name').textContent = p.name;
+        document.getElementById('card-avatar').src = p.avatar;
+        document.getElementById('card-class').textContent = p.roleClass;
+        document.getElementById('card-bio').textContent = p.bio;
+        document.getElementById('card-wishlist').textContent = p.wishlist;
+
+        var distEl = document.getElementById('card-distance');
+        distEl.innerHTML = '<span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">location_on</span> ' + p.distance;
+
+        var ownedContainer = document.getElementById('card-owned');
+        ownedContainer.innerHTML = p.owned.map(function (item) {
+          return '<span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full ' + item.bg + ' text-ink border-2 border-ink font-body text-label-lg" data-design-text-token="label-lg">' + item.label + '</span>';
+        }).join('');
+      }
+
+      document.getElementById('btn-pass').addEventListener('click', function () {
+        currentIdx = (currentIdx + 1) % players.length;
+        renderPlayer(currentIdx);
+      });
+
+      document.getElementById('btn-like').addEventListener('click', function () {
+        toast.removeAttribute('hidden');
+        setTimeout(function () { toast.setAttribute('hidden', ''); }, 1800);
+        currentIdx = (currentIdx + 1) % players.length;
+        renderPlayer(currentIdx);
+      });
+
+      document.getElementById('btn-super').addEventListener('click', function () {
+        toast.removeAttribute('hidden');
+        setTimeout(function () { toast.setAttribute('hidden', ''); }, 1800);
+        currentIdx = (currentIdx + 1) % players.length;
+        renderPlayer(currentIdx);
+      });
+
+      document.getElementById('btn-undo').addEventListener('click', function () {
+        currentIdx = (currentIdx - 1 + players.length) % players.length;
+        renderPlayer(currentIdx);
+      });
+    })();
+  </script>
+
+
+</body></html>

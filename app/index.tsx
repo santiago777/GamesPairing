@@ -2,14 +2,19 @@ import { Link } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useAlmacenAutenticacion } from '@/funciones/autenticacion/estado/almacen-autenticacion';
+
 export default function InicioScreen() {
   const { t } = useTranslation();
+  const apodo = useAlmacenAutenticacion((estado) => estado.apodo);
 
   return (
     <View style={estilos.contenedor}>
       <Text style={estilos.titulo}>{t('inicio.titulo')}</Text>
       <Text style={estilos.subtitulo}>{t('inicio.subtitulo')}</Text>
-      <Text style={estilos.estado}>{t('inicio.estadoBase')}</Text>
+      <Text style={estilos.estado}>
+        {apodo ? t('inicio.saludo', { apodo }) : t('inicio.estadoBase')}
+      </Text>
 
       <Link href="/ajustes" asChild>
         <Pressable style={estilos.boton} accessibilityRole="button">
