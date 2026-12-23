@@ -1,14 +1,22 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useQueryClient } from '@tanstack/react-query';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Tarjeta } from '@/compartido/componentes/tarjeta';
+import { useAlmacenAjustes } from '@/compartido/estado/almacen-ajustes';
+import { colores, espaciado, familiasFuente, radios, sombraSolida } from '@/compartido/tema';
 import { BotonPrincipal } from '@/funciones/autenticacion/componentes/boton-principal';
 import {
   cerrarSesion,
   claveErrorDesdeDesconocido,
 } from '@/funciones/autenticacion/servicios/autenticacion';
-import { useAlmacenAjustes } from '@/compartido/estado/almacen-ajustes';
+import {
+  claveErrorPerfil,
+  eliminarCuentaUsuario,
+} from '@/funciones/perfil/servicios/perfil';
 import type { PreferenciaIdioma } from '@/i18n/configuracion';
 
 interface OpcionIdioma {
@@ -24,18 +32,23 @@ const OPCIONES_IDIOMA: readonly OpcionIdioma[] = [
 
 export default function AjustesScreen() {
   const { t } = useTranslation();
+  const queryClient = useQueryClient();
   const preferenciaIdioma = useAlmacenAjustes((estado) => estado.preferenciaIdioma);
   const establecerPreferenciaIdioma = useAlmacenAjustes(
     (estado) => estado.establecerPreferenciaIdioma,
   );
   const [cerrandoSesion, setCerrandoSesion] = useState(false);
   const [errorGeneral, setErrorGeneral] = useState<string | null>(null);
+  const [confirmandoBorrado, setConfirmandoBorrado] = useState(false);
+  const [eliminando, setEliminando] = useState(false);
 
   const salir = async () => {
     setErrorGeneral(null);
     setCerrandoSesion(true);
     try {
       await cerrarSesion();
+      // Evita dejar la ficha en cache persistente tras cerrar sesion.
+      queryClient.clear();
     } catch (error) {
       setErrorGeneral(claveErrorDesdeDesconocido(error));
     } finally {
@@ -43,102 +56,224 @@ export default function AjustesScreen() {
     }
   };
 
+  const borrarCuenta = async () => {
+    setErrorGeneral(null);
+    setEliminando(true);
+    try {
+      await eliminarCuentaUsuario();
+      queryClient.clear();
+    } catch (error) {
+      setErrorGeneral(claveErrorPerfil(error));
+      setConfirmandoBorrado(false);
+    } finally {
+      setEliminando(false);
+    }
+  };
+
+  const ocupado = cerrandoSesion || eliminando;
+
   return (
-    <View style={estilos.contenedor}>
-      <Text style={estilos.seccion}>{t('ajustes.idioma')}</Text>
-      <View style={estilos.listaOpciones}>
-        {OPCIONES_IDIOMA.map((opcion) => {
-          const seleccionada = preferenciaIdioma === opcion.valor;
-          return (
-            <Pressable
-              key={opcion.valor}
-              style={[estilos.opcion, seleccionada ? estilos.opcionActiva : null]}
+    <ScrollView contentContainerStyle={estilos.contenido}>
+      <Tarjeta>
+        <Text style={estilos.seccion}>{t('ajustes.idioma')}</Text>
+        <View style={estilos.listaOpciones}>
+          {OPCIONES_IDIOMA.map((opcion) => {
+            const seleccionada = preferenciaIdioma === opcion.valor;
+            return (
+              <Pressable
+                key={opcion.valor}
+                style={({ pressed }) => [
+                  estilos.opcion,
+                  seleccionada ? estilos.opcionActiva : null,
+                  pressed ? estilos.opcionPulsada : null,
+                ]}
+                onPress={() => {
+                  void establecerPreferenciaIdioma(opcion.valor);
+                }}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: seleccionada }}
+                testID={`idioma-${opcion.valor}`}
+              >
+                <Text
+                  style={[estilos.textoOpcion, seleccionada ? estilos.textoOpcionActiva : null]}
+                >
+                  {t(opcion.claveEtiqueta)}
+                </Text>
+                {seleccionada ? (
+                  <MaterialCommunityIcons
+                    name="check-circle"
+                    size={20}
+                    color={colores.onPrimary}
+                  />
+                ) : null}
+              </Pressable>
+            );
+          })}
+        </View>
+      </Tarjeta>
+
+      <Tarjeta>
+        <Text style={estilos.seccion}>{t('ajustes.cuenta')}</Text>
+        {errorGeneral ? (
+          <Text style={estilos.error} accessibilityRole="alert">
+            {t(errorGeneral)}
+          </Text>
+        ) : null}
+
+        <Link href="/politica-privacidad" asChild>
+          <Pressable
+            accessibilityRole="link"
+            testID="enlace-politica-ajustes"
+            style={estilos.enlaceFila}
+          >
+            <Text style={estilos.enlace}>{t('ajustes.politicaPrivacidad')}</Text>
+            <MaterialCommunityIcons name="chevron-right" size={20} color={colores.ink} />
+          </Pressable>
+        </Link>
+
+        <BotonPrincipal
+          titulo={cerrandoSesion ? t('ajustes.cerrandoSesion') : t('ajustes.cerrarSesion')}
+          onPress={() => {
+            void salir();
+          }}
+          icono="logout"
+          variante="secundario"
+          cargando={cerrandoSesion}
+          deshabilitado={eliminando}
+          testID="boton-cerrar-sesion-ajustes"
+        />
+      </Tarjeta>
+
+      <Tarjeta style={estilos.tarjetaPeligro}>
+        <Text style={estilos.seccion}>{t('ajustes.eliminarCuenta')}</Text>
+        <Text style={estilos.textoPeligro}>{t('ajustes.eliminarCuentaExplicacion')}</Text>
+
+        {!confirmandoBorrado ? (
+          <BotonPrincipal
+            titulo={t('ajustes.eliminarCuenta')}
+            onPress={() => setConfirmandoBorrado(true)}
+            icono="trash-can-outline"
+            variante="secundario"
+            deshabilitado={ocupado}
+            testID="boton-eliminar-cuenta"
+          />
+        ) : (
+          <View style={estilos.confirmacion}>
+            <Text style={estilos.textoConfirmacion}>
+              {t('ajustes.eliminarCuentaConfirmar')}
+            </Text>
+            <BotonPrincipal
+              titulo={eliminando ? t('ajustes.eliminandoCuenta') : t('ajustes.eliminarCuentaSi')}
               onPress={() => {
-                void establecerPreferenciaIdioma(opcion.valor);
+                void borrarCuenta();
               }}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: seleccionada }}
-            >
-              <Text style={[estilos.textoOpcion, seleccionada ? estilos.textoOpcionActiva : null]}>
-                {t(opcion.claveEtiqueta)}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
-
-      <Text style={estilos.seccion}>{t('ajustes.cuenta')}</Text>
-      {errorGeneral ? (
-        <Text style={estilos.error} accessibilityRole="alert">
-          {t(errorGeneral)}
-        </Text>
-      ) : null}
-
-      <Link href="/politica-privacidad" asChild>
-        <Pressable accessibilityRole="link" testID="enlace-politica-ajustes">
-          <Text style={estilos.enlace}>{t('ajustes.politicaPrivacidad')}</Text>
-        </Pressable>
-      </Link>
-
-      <BotonPrincipal
-        titulo={
-          cerrandoSesion ? t('ajustes.cerrandoSesion') : t('ajustes.cerrarSesion')
-        }
-        onPress={() => {
-          void salir();
-        }}
-        variante="secundario"
-        cargando={cerrandoSesion}
-        testID="boton-cerrar-sesion-ajustes"
-      />
-    </View>
+              icono="trash-can-outline"
+              cargando={eliminando}
+              deshabilitado={cerrandoSesion}
+              testID="boton-confirmar-eliminar-cuenta"
+            />
+            <BotonPrincipal
+              titulo={t('ajustes.eliminarCuentaCancelar')}
+              onPress={() => setConfirmandoBorrado(false)}
+              variante="secundario"
+              deshabilitado={eliminando}
+              testID="boton-cancelar-eliminar-cuenta"
+            />
+          </View>
+        )}
+      </Tarjeta>
+    </ScrollView>
   );
 }
 
 const estilos = StyleSheet.create({
-  contenedor: {
-    flex: 1,
-    padding: 20,
-    backgroundColor: '#FFFFFF',
-    gap: 12,
+  contenido: {
+    padding: espaciado.lg,
+    gap: espaciado.lg,
+    backgroundColor: colores.paper,
+    paddingBottom: espaciado.seccion,
+  },
+  tarjetaPeligro: {
+    borderColor: colores.error,
   },
   seccion: {
-    fontSize: 16,
-    fontWeight: '700',
-    color: '#111827',
-    marginTop: 8,
+    fontFamily: familiasFuente.titulo,
+    fontSize: 18,
+    color: colores.ink,
   },
   listaOpciones: {
-    gap: 10,
+    gap: espaciado.sm,
   },
   opcion: {
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    backgroundColor: '#F9FAFB',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    borderRadius: radios.full,
+    borderWidth: 2,
+    borderColor: colores.ink,
+    backgroundColor: colores.surface,
   },
   opcionActiva: {
-    borderColor: '#1D4ED8',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: colores.primary,
+  },
+  opcionPulsada: {
+    transform: [{ translateX: 1 }, { translateY: 1 }],
   },
   textoOpcion: {
-    fontSize: 15,
-    color: '#1F2937',
+    fontFamily: familiasFuente.cuerpoSemiNegrita,
+    fontSize: 14,
+    color: colores.ink,
   },
   textoOpcionActiva: {
-    color: '#1D4ED8',
-    fontWeight: '600',
+    color: colores.onPrimary,
+  },
+  enlaceFila: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderWidth: 2,
+    borderColor: colores.ink,
+    borderRadius: radios.base,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    backgroundColor: colores.surfaceSuave,
   },
   enlace: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#1D4ED8',
-    paddingVertical: 6,
+    fontFamily: familiasFuente.cuerpoNegrita,
+    fontSize: 14,
+    color: colores.ink,
   },
   error: {
+    backgroundColor: colores.errorContainer,
+    borderColor: colores.error,
+    borderWidth: 2,
+    borderRadius: radios.base,
+    padding: espaciado.md,
+    color: colores.onErrorContainer,
+    fontFamily: familiasFuente.cuerpoMedio,
     fontSize: 13,
-    color: '#DC2626',
+  },
+  textoPeligro: {
+    fontFamily: familiasFuente.cuerpo,
+    fontSize: 13,
+    lineHeight: 19,
+    color: colores.inkSuave,
+  },
+  confirmacion: {
+    gap: espaciado.sm,
+    borderWidth: 2,
+    borderColor: colores.error,
+    borderRadius: radios.base,
+    padding: espaciado.md,
+    backgroundColor: colores.surfaceSuave,
+    ...sombraSolida(2),
+  },
+  textoConfirmacion: {
+    fontFamily: familiasFuente.cuerpoNegrita,
+    fontSize: 14,
+    color: colores.error,
+    textAlign: 'center',
   },
 });
