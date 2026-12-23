@@ -18,6 +18,35 @@ npx expo start
 - El archivo `.env` local debe existir con `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Nunca se sube al repositorio.
 - Si hay cambios de codigo o fuentes raras: `npx expo start -c`.
 
+## Cuentas de prueba (seed)
+
+El 23 de diciembre de 2026 se crearon **16 cuentas de prueba** en el proyecto Supabase remoto con `supabase/seed/usuarios_prueba.sql` (perfil completo, consentimiento RGPD, datos privados, ubicacion redondeada a 2 decimales y juegos en `tengo`/`quiero_probar`).
+
+- **Contraseña comun:** `PruebaJuegos2026!`
+- Correos con alias `+`: todos llegan al buzon de la cuenta principal, pero se pueden usar directamente para iniciar sesion sin confirmar nada (ya estan confirmados).
+- Las cuentas entran directamente en inicio (no pasan por consentimiento ni onboarding) porque tienen `perfil_completo = true` y consentimiento version `1.0`.
+- Para recrearlas o actualizarlas: `npx --yes supabase@latest db query --remote --yes -f supabase/seed/usuarios_prueba.sql`.
+- **No usar estas cuentas en produccion real**; son solo para pruebas de desarrollo.
+
+| Apodo | Correo | Zona | Juegos |
+| --- | --- | --- | --- |
+| LuciaDados | `santiagofloresoyola+gijon1@gmail.com` | Gijón, Centro | mesa + rol |
+| MarcosDM | `santiagofloresoyola+gijon2@gmail.com` | Gijón, El Llano | rol + mesa |
+| SaraCartas | `santiagofloresoyola+gijon3@gmail.com` | Gijón, Cimadevilla | TCG + mesa |
+| DiegoTablero | `santiagofloresoyola+gijon4@gmail.com` | Gijón, La Calzada | mesa |
+| IreneRolera | `santiagofloresoyola+gijon5@gmail.com` | Gijón, Somió | rol |
+| PabloMesa | `santiagofloresoyola+gijon6@gmail.com` | Gijón, El Coto | mesa + rol |
+| NereaCritica | `santiagofloresoyola+gijon7@gmail.com` | Gijón, Laviada | TCG + rol |
+| AlbaOviedo | `santiagofloresoyola+oviedo1@gmail.com` | Oviedo, Centro | mesa |
+| JaviMazo | `santiagofloresoyola+madrid1@gmail.com` | Madrid, Malasaña | TCG + mesa |
+| ClaraRol | `santiagofloresoyola+madrid2@gmail.com` | Madrid, Chamberí | rol |
+| RaulMeeple | `santiagofloresoyola+barcelona1@gmail.com` | Barcelona, Gràcia | mesa |
+| MartaD20 | `santiagofloresoyola+barcelona2@gmail.com` | Barcelona, Sants | rol + mesa |
+| HugoOnline | `santiagofloresoyola+valencia1@gmail.com` | Valencia, Ruzafa | rol + TCG |
+| LuciaSur | `santiagofloresoyola+sevilla1@gmail.com` | Sevilla, Triana | mesa + rol |
+| IkerMazo | `santiagofloresoyola+bilbao1@gmail.com` | Bilbao, Indautxu | TCG |
+| ElenaMesa | `santiagofloresoyola+zaragoza1@gmail.com` | Zaragoza, Centro | mesa + rol |
+
 ## Registro de resultados
 
 Rellena una fila por dispositivo:
