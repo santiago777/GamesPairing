@@ -1,6 +1,6 @@
 {
   "comun": {
-    "nombreApp": "GamesPairing",
+    "nombreApp": "{{nombreApp}}",
     "sinConexion": "Sin conexión a internet. Mostrando datos guardados en caché.",
     "cargando": "Cargando...",
     "reintentar": "Reintentar",
@@ -17,7 +17,9 @@
     "titulo": "Encuentra con quién jugar",
     "subtitulo": "Juegos de mesa, rol y TCG cerca de ti u online.",
     "estadoBase": "Base del proyecto lista para comenzar el MVP.",
-    "saludo": "Hola, {{apodo}}. ¿A qué jugamos hoy?"
+    "saludo": "Hola, {{apodo}}. ¿A qué jugamos hoy?",
+    "irAFicha": "Ver mi ficha",
+    "irAAjustes": "Ir a ajustes"
   },
   "ajustes": {
     "titulo": "Ajustes",
@@ -28,7 +30,16 @@
     "cuenta": "Cuenta",
     "politicaPrivacidad": "Política de privacidad",
     "cerrarSesion": "Cerrar sesión",
-    "cerrandoSesion": "Cerrando sesión..."
+    "cerrandoSesion": "Cerrando sesión...",
+    "eliminarCuenta": "Borrar mi cuenta",
+    "eliminarCuentaExplicacion": "Se borrarán tu ficha, tus juegos, tus fotos y tus mensajes. No se puede deshacer.",
+    "eliminarCuentaConfirmar": "¿Seguro que quieres borrar tu cuenta?",
+    "eliminarCuentaSi": "Sí, borrar mi cuenta",
+    "eliminarCuentaCancelar": "Cancelar",
+    "eliminandoCuenta": "Borrando cuenta...",
+    "errores": {
+      "borrarCuenta": "No se pudo borrar la cuenta. Inténtalo de nuevo."
+    }
   },
   "autenticacion": {
     "iniciarSesion": {
@@ -71,7 +82,7 @@
       "fechaNacimiento": "Fecha de nacimiento",
       "fechaAyuda": "Formato AAAA-MM-DD. Debes tener al menos 18 años.",
       "fechaPlaceholder": "AAAA-MM-DD",
-      "textoConsentimiento": "Para usar GamesPairing tratamos tus datos mínimos: correo, apodo, fecha de nacimiento (solo para comprobar que eres mayor de 18 años), zona aproximada, gustos de juego y mensajes. No mostramos tu ubicación exacta y puedes borrar tu cuenta cuando quieras.",
+      "textoConsentimiento": "Para usar {{nombreApp}} tratamos tus datos mínimos: correo, apodo, fecha de nacimiento (solo para comprobar que eres mayor de 18 años), zona aproximada, gustos de juego y mensajes. No mostramos tu ubicación exacta y puedes borrar tu cuenta cuando quieras.",
       "acepto": "He leído y acepto la política de privacidad y el tratamiento de mis datos descrito.",
       "leerPolitica": "Leer política de privacidad",
       "aceptarYContinuar": "Aceptar y continuar",
@@ -100,15 +111,16 @@
       "menorEdad": "Debes ser mayor de 18 años para registrarte.",
       "consentimiento": "Debes aceptar la política de privacidad para continuar.",
       "sinConfiguracion": "La aplicación no está configurada con Supabase. Revisa el archivo .env."
-    }
+    },
+    "marcaSubtitulo": "Tu mesa de rol, tablero y TCG te espera"
   },
   "politicaPrivacidad": {
     "titulo": "Política de privacidad",
     "actualizado": "Última actualización: diciembre de 2026",
-    "intro": "En GamesPairing tratamos los mínimos datos posibles para ayudarte a encontrar gente con la que jugar. Esta política explica qué datos usamos y cómo puedes controlarlos.",
+    "intro": "En {{nombreApp}} tratamos los mínimos datos posibles para ayudarte a encontrar gente con la que jugar. Esta política explica qué datos usamos y cómo puedes controlarlos.",
     "secciones": {
       "responsableTitulo": "Responsable",
-      "responsableTexto": "GamesPairing es la responsable del tratamiento de los datos que proporcionas en la aplicación.",
+      "responsableTexto": "{{nombreApp}} es la responsable del tratamiento de los datos que proporcionas en la aplicación.",
       "datosTitulo": "Datos que tratamos",
       "datosTexto": "Correo electrónico, apodo, foto de perfil, idiomas, fecha de nacimiento (solo para verificar que eres mayor de 18 años), zona aproximada, preferencias de juego, disponibilidad, interacciones y mensajes.",
       "finalidadTitulo": "Para qué los usamos",
@@ -123,6 +135,179 @@
       "seguridadTexto": "Aplicamos control de acceso por filas en la base de datos, cifrado en tránsito y almacenamiento privado de avatares. La base de datos está alojada en la Unión Europea y nunca mostramos tu ubicación exacta.",
       "contactoTitulo": "Contacto",
       "contactoTexto": "Para cualquier duda sobre privacidad puedes escribir a privacidad@gamespairing.app."
+    }
+  },
+  "perfil": {
+    "tituloFicha": "Mi ficha",
+    "cargando": "Cargando tu ficha...",
+    "errorCargar": "No se pudo cargar tu ficha. Inténtalo de nuevo.",
+    "sinDatos": "Aún no hay datos de tu ficha.",
+    "editarFicha": "Editar mi ficha",
+    "sobreMi": "Sobre mí",
+    "sinBiografia": "Todavía no has escrito nada sobre ti.",
+    "juegosQueTengo": "Juegos que tengo",
+    "quieroProbar": "Quiero probar",
+    "sinJuegos": "Aún no has añadido juegos.",
+    "anadirJuego": "Añadir juego",
+    "radio": "Radio de búsqueda",
+    "km": "{{valor}} km",
+    "zonaNoIndicada": "Zona sin indicar",
+    "disponibilidadSinIndicar": "Sin disponibilidad indicada",
+    "modalidad": {
+      "presencial": "Solo presencial",
+      "online": "Solo online",
+      "ambas": "Presencial + Online"
+    },
+    "nivel": {
+      "principiante": "Principiante",
+      "intermedio": "Intermedio",
+      "avanzado": "Avanzado"
+    },
+    "rol": {
+      "jugador": "Jugador/a",
+      "master": "Máster / DM",
+      "ambos": "Ambos"
+    },
+    "ambiente": {
+      "risa_casual": "Risa y casual",
+      "rol_narrativo": "Rol narrativo",
+      "estrategia_dura": "Estrategia dura",
+      "novatos_bienvenidos": "Novatos bienvenidos"
+    },
+    "clase": {
+      "maga_estratega": "Maga Estratega",
+      "paladin": "Paladín",
+      "picaro": "Pícaro",
+      "bardo": "Bardo"
+    },
+    "disponibilidad": {
+      "entre_semana": "Entre semana",
+      "viernes_tarde": "Viernes tarde",
+      "sabados": "Sábados",
+      "domingos": "Domingos"
+    },
+    "tipoJuego": {
+      "mesa": "Juegos de mesa",
+      "rol": "Juegos de rol",
+      "tcg": "Cartas y TCG"
+    },
+    "tipoJuegoCorto": {
+      "mesa": "Mesa",
+      "rol": "Rol",
+      "tcg": "TCG"
+    },
+    "errores": {
+      "apodo": "El apodo debe tener entre 2 y 30 caracteres.",
+      "biografia": "La presentación no puede superar los 180 caracteres.",
+      "zona": "Indica tu ciudad o barrio (entre 2 y 80 caracteres).",
+      "tiposJuego": "Elige al menos una categoría de juego.",
+      "modalidad": "Elige tu modalidad preferida.",
+      "disponibilidad": "Elige al menos un día o momento para jugar.",
+      "rol": "Elige tu rol habitual.",
+      "ambiente": "Elige al menos un ambiente que busques.",
+      "clase": "Elige tu clase de D&D.",
+      "juegoNombre": "El nombre del juego debe tener entre 1 y 80 caracteres.",
+      "juegoDuplicado": "Ese juego ya está en la lista.",
+      "guardar": "No se pudieron guardar los cambios. Inténtalo de nuevo.",
+      "foto": "No se pudo subir la foto. Inténtalo de nuevo.",
+      "permisoFotos": "Necesitamos permiso para acceder a tus fotos.",
+      "ubicacion": "No se pudo obtener tu ubicación aproximada.",
+      "permisoUbicacion": "Necesitamos permiso de ubicación para redondear tu zona.",
+      "sinConexion": "Sin conexión: no se pueden guardar cambios ahora mismo.",
+      "radio": "Elige un radio de búsqueda entre 2 y 50 km."
+    },
+    "onboarding": {
+      "paso": "Paso {{actual}} de {{total}}",
+      "atras": "Atrás",
+      "siguiente": "Siguiente",
+      "empezar": "¡A empezar a explorar!",
+      "guardando": "Guardando tu ficha...",
+      "errorGuardar": "No se pudo guardar tu ficha. Inténtalo de nuevo.",
+      "paso1": {
+        "titulo": "¿Qué te gusta jugar?",
+        "subtitulo": "Elige tus categorías y algunos títulos para encontrar mesas afines.",
+        "categorias": "Categorías principales",
+        "titulos": "Títulos populares (toca para añadir)",
+        "rolDesc": "D&D, Pathfinder, Vampiro, Cthulhu...",
+        "mesaDesc": "Eurogames, party, cooperativos...",
+        "tcgDesc": "Magic, Pokémon, Lorcana, Yu-Gi-Oh!..."
+      },
+      "paso2": {
+        "titulo": "¿Cómo y dónde quedas?",
+        "subtitulo": "Así te mostraremos jugadores compatibles con tu zona y horarios.",
+        "modalidad": "Modalidad preferida",
+        "zona": "Tu ciudad o barrio",
+        "zonaPlaceholder": "Ej.: Madrid - Centro",
+        "ubicacion": "Usar mi ubicación aproximada",
+        "ubicacionLista": "Ubicación lista: solo guardaremos una zona redondeada.",
+        "ubicacionPendiente": "Ubicación sin indicar (opcional)",
+        "radio": "Radio de búsqueda",
+        "disponibilidad": "¿Cuándo sueles jugar?"
+      },
+      "paso3": {
+        "titulo": "¿Cómo eres en la mesa?",
+        "subtitulo": "Cuéntanos tu estilo para hacer match con gente de tu mismo rollo.",
+        "rol": "Tu rol habitual",
+        "ambiente": "Ambiente que buscas",
+        "presentacion": "Tu presentación rápida",
+        "presentacionPlaceholder": "Ej.: Llevo los snacks, me encanta explicar reglas a gente nueva y busco mesa para los findes.",
+        "quieroProbar": "Quiero probar (opcional)"
+      },
+      "paso4": {
+        "titulo": "Tu avatar y clase",
+        "subtitulo": "Sube tu foto para tu ficha de jugador.",
+        "subirFoto": "Subir foto",
+        "avatarIa": "Avatar IA",
+        "avatarIaPospuesto": "El avatar con IA llegará más adelante.",
+        "apodo": "Tu apodo en la mesa",
+        "clase": "Elige tu clase D&D",
+        "sinFoto": "Aún no has subido una foto."
+      }
+    },
+    "editar": {
+      "titulo": "Editar ficha",
+      "guardar": "Guardar",
+      "guardando": "Guardando...",
+      "guardado": "Ficha guardada.",
+      "retrato": "Tu retrato de jugador",
+      "retratoAyuda": "Sube una foto para tu ficha.",
+      "cambiarFoto": "Cambiar foto",
+      "apodo": "Nombre o apodo",
+      "zona": "Ciudad / zona",
+      "zonaPlaceholder": "Ej.: Madrid - Centro",
+      "biografia": "Sobre mí",
+      "contador": "{{actual}} / {{max}}",
+      "biografiaPlaceholder": "Cuenta algo sobre ti y cómo te gusta jugar.",
+      "nivel": "Tu nivel",
+      "modalidad": "Modalidad",
+      "disponibilidad": "Días habituales",
+      "radio": "Radio de búsqueda",
+      "rol": "Tu rol habitual",
+      "ambiente": "Ambiente que buscas",
+      "clase": "Tu clase D&D",
+      "juegosTengo": "Juegos que tengo",
+      "juegosQuieroProbar": "Quiero probar",
+      "eligeCategoria": "Elige categoría, escribe el título y añádelo a tu ficha.",
+      "juegoPlaceholder": "Ej.: Pathfinder 2e, Azul, Lorcana...",
+      "anadir": "Añadir",
+      "quitarJuego": "Quitar {{nombre}}",
+      "sinJuegosTengo": "Aún no tienes juegos añadidos.",
+      "sinJuegosProbar": "Aún no has añadido juegos para probar.",
+      "listaTengo": "Tengo",
+      "listaQuieroProbar": "Quiero probar",
+      "tipo": "Tipo de juego",
+      "lista": "Añadir a"
+    },
+    "catalogo": {
+      "dnd5e": "D&D 5e",
+      "catan": "Catan",
+      "magicCommander": "Magic: Commander",
+      "cthulhu": "La Llamada de Cthulhu",
+      "terraformingMars": "Terraforming Mars",
+      "pokemonTcg": "Pokémon TCG",
+      "root": "Root",
+      "duneImperium": "Dune Imperium",
+      "pathfinder2e": "Pathfinder 2e"
     }
   }
 }

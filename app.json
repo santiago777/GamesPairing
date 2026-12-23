@@ -36,7 +36,19 @@
         }
       ],
       "expo-localization",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "DadoMatch usa tus fotos para tu avatar de jugador. / DadoMatch uses your photos for your player avatar."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "DadoMatch usa una ubicacion aproximada (redondeada) para mostrarte jugadores cercanos. / DadoMatch uses an approximate (rounded) location to show nearby players."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

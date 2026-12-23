@@ -1,4 +1,16 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import type { ComponentProps } from 'react';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
+
+import { colores, familiasFuente, radios, sombraSolida } from '@/compartido/tema';
 
 interface PropsBotonPrincipal {
   titulo: string;
@@ -6,7 +18,9 @@ interface PropsBotonPrincipal {
   cargando?: boolean;
   deshabilitado?: boolean;
   variante?: 'primario' | 'secundario';
+  icono?: ComponentProps<typeof MaterialCommunityIcons>['name'];
   testID?: string;
+  style?: StyleProp<ViewStyle>;
 }
 
 export function BotonPrincipal({
@@ -15,17 +29,22 @@ export function BotonPrincipal({
   cargando = false,
   deshabilitado = false,
   variante = 'primario',
+  icono,
   testID,
+  style,
 }: PropsBotonPrincipal) {
   const inactivo = deshabilitado || cargando;
   const esSecundario = variante === 'secundario';
+  const colorTexto = esSecundario ? colores.ink : colores.onPrimary;
 
   return (
     <Pressable
-      style={[
+      style={({ pressed }) => [
         estilos.boton,
+        style,
         esSecundario ? estilos.botonSecundario : estilos.botonPrimario,
-        inactivo ? estilos.botonInactivo : null,
+        inactivo ? estilos.botonInactivo : estilos.sombraBoton,
+        pressed && !inactivo ? estilos.pulsado : null,
       ]}
       onPress={onPress}
       disabled={inactivo}
@@ -34,11 +53,12 @@ export function BotonPrincipal({
       testID={testID}
     >
       {cargando ? (
-        <ActivityIndicator color={esSecundario ? '#1D4ED8' : '#FFFFFF'} />
+        <ActivityIndicator color={colorTexto} />
       ) : (
-        <Text style={[estilos.texto, esSecundario ? estilos.textoSecundario : null]}>
-          {titulo}
-        </Text>
+        <View style={estilos.contenido}>
+          {icono ? <MaterialCommunityIcons name={icono} size={18} color={colorTexto} /> : null}
+          <Text style={[estilos.texto, { color: colorTexto }]}>{titulo}</Text>
+        </View>
       )}
     </Pressable>
   );
@@ -46,30 +66,36 @@ export function BotonPrincipal({
 
 const estilos = StyleSheet.create({
   boton: {
-    borderRadius: 10,
+    borderRadius: radios.full,
     paddingVertical: 13,
     paddingHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 48,
+    minHeight: 50,
+    borderWidth: 2,
+    borderColor: colores.ink,
   },
   botonPrimario: {
-    backgroundColor: '#1D4ED8',
+    backgroundColor: colores.primary,
   },
   botonSecundario: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#1D4ED8',
+    backgroundColor: colores.surface,
   },
+  sombraBoton: sombraSolida(3),
   botonInactivo: {
     opacity: 0.55,
   },
-  texto: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '600',
+  pulsado: {
+    transform: [{ translateX: 2 }, { translateY: 2 }],
   },
-  textoSecundario: {
-    color: '#1D4ED8',
+  contenido: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  texto: {
+    fontFamily: familiasFuente.cuerpoNegrita,
+    fontSize: 16,
   },
 });

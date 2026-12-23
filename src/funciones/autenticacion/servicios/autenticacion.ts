@@ -291,6 +291,7 @@ export async function guardarRegistroInicial(datos: RegistroInicial): Promise<vo
 
 export interface EstadoRegistro {
   completo: boolean;
+  perfilCompleto: boolean;
   apodo: string | null;
 }
 
@@ -298,7 +299,11 @@ export async function verificarRegistroCompleto(usuarioId: string): Promise<Esta
   const cliente = obtenerClienteSupabase();
 
   const [resultadoPerfil, resultadoConsentimiento] = await Promise.all([
-    cliente.from('perfiles').select('id, apodo').eq('id', usuarioId).maybeSingle(),
+    cliente
+      .from('perfiles')
+      .select('id, apodo, perfil_completo')
+      .eq('id', usuarioId)
+      .maybeSingle(),
     cliente
       .from('consentimientos_rgpd')
       .select('id')
@@ -311,11 +316,16 @@ export async function verificarRegistroCompleto(usuarioId: string): Promise<Esta
     throw new ErrorAutenticacion('autenticacion.errores.verificarRegistro');
   }
 
-  const perfil = resultadoPerfil.data as { id: string; apodo: string } | null;
+  const perfil = resultadoPerfil.data as {
+    id: string;
+    apodo: string;
+    perfil_completo: boolean;
+  } | null;
   const consentimiento = resultadoConsentimiento.data as { id: string } | null;
 
   return {
     completo: Boolean(perfil && consentimiento),
+    perfilCompleto: Boolean(perfil?.perfil_completo),
     apodo: perfil?.apodo ?? null,
   };
 }

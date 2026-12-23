@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { EncabezadoMarca } from '@/compartido/componentes/encabezado-marca';
 import { supabaseConfigurado } from '@/compartido/servicios/cliente-supabase';
 import { BotonPrincipal } from '@/funciones/autenticacion/componentes/boton-principal';
 import { BotonProveedor } from '@/funciones/autenticacion/componentes/boton-proveedor';
@@ -79,62 +80,66 @@ export default function IniciarSesionScreen() {
           contentContainerStyle={estilosAutenticacion.contenido}
           keyboardShouldPersistTaps="handled"
         >
-          <Text style={estilosAutenticacion.titulo}>{t('autenticacion.iniciarSesion.titulo')}</Text>
-          <Text style={estilosAutenticacion.subtitulo}>
-            {t('autenticacion.iniciarSesion.subtitulo')}
-          </Text>
+          <EncabezadoMarca subtitulo={t('autenticacion.marcaSubtitulo')} />
 
-          {errorGeneral ? (
-            <Text style={estilosAutenticacion.errorGeneral}>{t(errorGeneral)}</Text>
-          ) : null}
+          <View style={estilosAutenticacion.tarjeta}>
+            <Text style={estilosAutenticacion.titulo}>
+              {t('autenticacion.iniciarSesion.titulo')}
+            </Text>
 
-          <Controller
-            control={control}
-            name="correo"
-            render={({ field: { value, onChange } }) => (
-              <CampoTexto
-                etiqueta={t('autenticacion.iniciarSesion.correo')}
-                valor={value}
-                onChangeText={onChange}
-                error={errors.correo?.message ? t(errors.correo.message) : undefined}
-                keyboardType="email-address"
-                autoComplete="email"
-                editable={!enviando && !proveedorActivo}
-                testID="campo-correo"
-              />
-            )}
-          />
+            {errorGeneral ? (
+              <Text style={estilosAutenticacion.errorGeneral}>{t(errorGeneral)}</Text>
+            ) : null}
 
-          <Controller
-            control={control}
-            name="password"
-            render={({ field: { value, onChange } }) => (
-              <CampoTexto
-                etiqueta={t('autenticacion.iniciarSesion.password')}
-                valor={value}
-                onChangeText={onChange}
-                error={errors.password?.message ? t(errors.password.message) : undefined}
-                seguro
-                autoComplete="current-password"
-                editable={!enviando && !proveedorActivo}
-                testID="campo-password"
-              />
-            )}
-          />
+            <Controller
+              control={control}
+              name="correo"
+              render={({ field: { value, onChange } }) => (
+                <CampoTexto
+                  etiqueta={t('autenticacion.iniciarSesion.correo')}
+                  valor={value}
+                  onChangeText={onChange}
+                  error={errors.correo?.message ? t(errors.correo.message) : undefined}
+                  keyboardType="email-address"
+                  autoComplete="email"
+                  editable={!enviando && !proveedorActivo}
+                  testID="campo-correo"
+                />
+              )}
+            />
 
-          <BotonPrincipal
-            titulo={
-              enviando
-                ? t('autenticacion.iniciarSesion.entrando')
-                : t('autenticacion.iniciarSesion.entrar')
-            }
-            onPress={() => {
-              void enviar();
-            }}
-            cargando={enviando}
-            deshabilitado={Boolean(proveedorActivo)}
-            testID="boton-entrar"
-          />
+            <Controller
+              control={control}
+              name="password"
+              render={({ field: { value, onChange } }) => (
+                <CampoTexto
+                  etiqueta={t('autenticacion.iniciarSesion.password')}
+                  valor={value}
+                  onChangeText={onChange}
+                  error={errors.password?.message ? t(errors.password.message) : undefined}
+                  seguro
+                  autoComplete="current-password"
+                  editable={!enviando && !proveedorActivo}
+                  testID="campo-password"
+                />
+              )}
+            />
+
+            <BotonPrincipal
+              titulo={
+                enviando
+                  ? t('autenticacion.iniciarSesion.entrando')
+                  : t('autenticacion.iniciarSesion.entrar')
+              }
+              onPress={() => {
+                void enviar();
+              }}
+              cargando={enviando}
+              deshabilitado={Boolean(proveedorActivo)}
+              testID="boton-entrar"
+            />
+
+          </View>
 
           <View style={estilosAutenticacion.separador}>
             <View style={estilosAutenticacion.linea} />

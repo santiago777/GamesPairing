@@ -1,6 +1,6 @@
 {
   "comun": {
-    "nombreApp": "GamesPairing",
+    "nombreApp": "{{nombreApp}}",
     "sinConexion": "No internet connection. Showing cached data.",
     "cargando": "Loading...",
     "reintentar": "Retry",
@@ -17,7 +17,9 @@
     "titulo": "Find people to play with",
     "subtitulo": "Board games, RPGs, and TCGs nearby or online.",
     "estadoBase": "Project foundation ready for the MVP.",
-    "saludo": "Hi, {{apodo}}. What are we playing today?"
+    "saludo": "Hi, {{apodo}}. What are we playing today?",
+    "irAFicha": "View my sheet",
+    "irAAjustes": "Go to settings"
   },
   "ajustes": {
     "titulo": "Settings",
@@ -28,7 +30,16 @@
     "cuenta": "Account",
     "politicaPrivacidad": "Privacy policy",
     "cerrarSesion": "Sign out",
-    "cerrandoSesion": "Signing out..."
+    "cerrandoSesion": "Signing out...",
+    "eliminarCuenta": "Delete my account",
+    "eliminarCuentaExplicacion": "Your sheet, games, photos and messages will be deleted. This cannot be undone.",
+    "eliminarCuentaConfirmar": "Are you sure you want to delete your account?",
+    "eliminarCuentaSi": "Yes, delete my account",
+    "eliminarCuentaCancelar": "Cancel",
+    "eliminandoCuenta": "Deleting account...",
+    "errores": {
+      "borrarCuenta": "The account could not be deleted. Please try again."
+    }
   },
   "autenticacion": {
     "iniciarSesion": {
@@ -71,7 +82,7 @@
       "fechaNacimiento": "Date of birth",
       "fechaAyuda": "Format YYYY-MM-DD. You must be at least 18 years old.",
       "fechaPlaceholder": "YYYY-MM-DD",
-      "textoConsentimiento": "To use GamesPairing we process minimal data: email, nickname, date of birth (only to verify you are over 18), approximate area, game preferences and messages. We never show your exact location and you can delete your account whenever you want.",
+      "textoConsentimiento": "To use {{nombreApp}} we process minimal data: email, nickname, date of birth (only to verify you are over 18), approximate area, game preferences and messages. We never show your exact location and you can delete your account whenever you want.",
       "acepto": "I have read and accept the privacy policy and the data processing described.",
       "leerPolitica": "Read privacy policy",
       "aceptarYContinuar": "Accept and continue",
@@ -100,15 +111,16 @@
       "menorEdad": "You must be 18 or older to sign up.",
       "consentimiento": "You must accept the privacy policy to continue.",
       "sinConfiguracion": "The app is not configured with Supabase. Check the .env file."
-    }
+    },
+    "marcaSubtitulo": "Your RPG, board game and TCG table awaits"
   },
   "politicaPrivacidad": {
     "titulo": "Privacy policy",
     "actualizado": "Last updated: December 2026",
-    "intro": "At GamesPairing we process as little data as possible to help you find people to play with. This policy explains what data we use and how you can control it.",
+    "intro": "At {{nombreApp}} we process as little data as possible to help you find people to play with. This policy explains what data we use and how you can control it.",
     "secciones": {
       "responsableTitulo": "Controller",
-      "responsableTexto": "GamesPairing is the controller of the data you provide in the application.",
+      "responsableTexto": "{{nombreApp}} is the controller of the data you provide in the application.",
       "datosTitulo": "Data we process",
       "datosTexto": "Email, nickname, profile photo, languages, date of birth (only to verify you are over 18), approximate area, game preferences, availability, interactions and messages.",
       "finalidadTitulo": "How we use it",
@@ -123,6 +135,179 @@
       "seguridadTexto": "We enforce row level security on the database, encryption in transit and private avatar storage. The database is hosted in the European Union and we never show your exact location.",
       "contactoTitulo": "Contact",
       "contactoTexto": "For any privacy questions you can email privacidad@gamespairing.app."
+    }
+  },
+  "perfil": {
+    "tituloFicha": "My sheet",
+    "cargando": "Loading your sheet...",
+    "errorCargar": "Your sheet could not be loaded. Please try again.",
+    "sinDatos": "There is no sheet data yet.",
+    "editarFicha": "Edit my sheet",
+    "sobreMi": "About me",
+    "sinBiografia": "You have not written anything about yourself yet.",
+    "juegosQueTengo": "Games I own",
+    "quieroProbar": "Want to try",
+    "sinJuegos": "No games added yet.",
+    "anadirJuego": "Add game",
+    "radio": "Search radius",
+    "km": "{{valor}} km",
+    "zonaNoIndicada": "Area not set",
+    "disponibilidadSinIndicar": "No availability set",
+    "modalidad": {
+      "presencial": "In person only",
+      "online": "Online only",
+      "ambas": "In person + Online"
+    },
+    "nivel": {
+      "principiante": "Beginner",
+      "intermedio": "Intermediate",
+      "avanzado": "Advanced"
+    },
+    "rol": {
+      "jugador": "Player",
+      "master": "Game master / DM",
+      "ambos": "Both"
+    },
+    "ambiente": {
+      "risa_casual": "Laughs and casual",
+      "rol_narrativo": "Narrative RPG",
+      "estrategia_dura": "Hard strategy",
+      "novatos_bienvenidos": "Newcomers welcome"
+    },
+    "clase": {
+      "maga_estratega": "Strategy Mage",
+      "paladin": "Paladin",
+      "picaro": "Rogue",
+      "bardo": "Bard"
+    },
+    "disponibilidad": {
+      "entre_semana": "Weekdays",
+      "viernes_tarde": "Friday evening",
+      "sabados": "Saturdays",
+      "domingos": "Sundays"
+    },
+    "tipoJuego": {
+      "mesa": "Board games",
+      "rol": "Role-playing games",
+      "tcg": "Cards and TCG"
+    },
+    "tipoJuegoCorto": {
+      "mesa": "Board",
+      "rol": "RPG",
+      "tcg": "TCG"
+    },
+    "errores": {
+      "apodo": "Nickname must be between 2 and 30 characters.",
+      "biografia": "Your introduction cannot exceed 180 characters.",
+      "zona": "Enter your city or neighbourhood (2 to 80 characters).",
+      "tiposJuego": "Choose at least one game category.",
+      "modalidad": "Choose your preferred mode.",
+      "disponibilidad": "Choose at least one day or time to play.",
+      "rol": "Choose your usual role.",
+      "ambiente": "Choose at least one vibe you are looking for.",
+      "clase": "Choose your D&D class.",
+      "juegoNombre": "The game name must be between 1 and 80 characters.",
+      "juegoDuplicado": "That game is already on the list.",
+      "guardar": "Changes could not be saved. Please try again.",
+      "foto": "The photo could not be uploaded. Please try again.",
+      "permisoFotos": "We need permission to access your photos.",
+      "ubicacion": "Your approximate location could not be obtained.",
+      "permisoUbicacion": "We need location permission to round your area.",
+      "sinConexion": "Offline: changes cannot be saved right now.",
+      "radio": "Choose a search radius between 2 and 50 km."
+    },
+    "onboarding": {
+      "paso": "Step {{actual}} of {{total}}",
+      "atras": "Back",
+      "siguiente": "Next",
+      "empezar": "Start exploring!",
+      "guardando": "Saving your sheet...",
+      "errorGuardar": "Your sheet could not be saved. Please try again.",
+      "paso1": {
+        "titulo": "What do you like to play?",
+        "subtitulo": "Pick your categories and a few titles to find like-minded tables.",
+        "categorias": "Main categories",
+        "titulos": "Popular titles (tap to add)",
+        "rolDesc": "D&D, Pathfinder, Vampire, Cthulhu...",
+        "mesaDesc": "Eurogames, party, co-op...",
+        "tcgDesc": "Magic, Pokémon, Lorcana, Yu-Gi-Oh!..."
+      },
+      "paso2": {
+        "titulo": "How and where do you meet?",
+        "subtitulo": "This helps us show players compatible with your area and schedule.",
+        "modalidad": "Preferred mode",
+        "zona": "Your city or neighbourhood",
+        "zonaPlaceholder": "e.g. Madrid - Centro",
+        "ubicacion": "Use my approximate location",
+        "ubicacionLista": "Location ready: we will only store a rounded area.",
+        "ubicacionPendiente": "Location not set (optional)",
+        "radio": "Search radius",
+        "disponibilidad": "When do you usually play?"
+      },
+      "paso3": {
+        "titulo": "What are you like at the table?",
+        "subtitulo": "Tell us your style to match with people on the same wavelength.",
+        "rol": "Your usual role",
+        "ambiente": "Vibe you are looking for",
+        "presentacion": "Your quick introduction",
+        "presentacionPlaceholder": "e.g. I bring the snacks, love teaching rules to newcomers and look for a weekend table.",
+        "quieroProbar": "Want to try (optional)"
+      },
+      "paso4": {
+        "titulo": "Your avatar and class",
+        "subtitulo": "Upload a photo for your player sheet.",
+        "subirFoto": "Upload photo",
+        "avatarIa": "AI avatar",
+        "avatarIaPospuesto": "AI avatars are coming later.",
+        "apodo": "Your table nickname",
+        "clase": "Choose your D&D class",
+        "sinFoto": "You have not uploaded a photo yet."
+      }
+    },
+    "editar": {
+      "titulo": "Edit sheet",
+      "guardar": "Save",
+      "guardando": "Saving...",
+      "guardado": "Sheet saved.",
+      "retrato": "Your player portrait",
+      "retratoAyuda": "Upload a photo for your sheet.",
+      "cambiarFoto": "Change photo",
+      "apodo": "Name or nickname",
+      "zona": "City / area",
+      "zonaPlaceholder": "e.g. Madrid - Centro",
+      "biografia": "About me",
+      "contador": "{{actual}} / {{max}}",
+      "biografiaPlaceholder": "Tell us about yourself and how you like to play.",
+      "nivel": "Your level",
+      "modalidad": "Mode",
+      "disponibilidad": "Usual days",
+      "radio": "Search radius",
+      "rol": "Your usual role",
+      "ambiente": "Vibe you are looking for",
+      "clase": "Your D&D class",
+      "juegosTengo": "Games I own",
+      "juegosQuieroProbar": "Want to try",
+      "eligeCategoria": "Pick a category, type a title and add it to your sheet.",
+      "juegoPlaceholder": "e.g. Pathfinder 2e, Azul, Lorcana...",
+      "anadir": "Add",
+      "quitarJuego": "Remove {{nombre}}",
+      "sinJuegosTengo": "You have not added any games yet.",
+      "sinJuegosProbar": "You have not added any games to try yet.",
+      "listaTengo": "Own",
+      "listaQuieroProbar": "Want to try",
+      "tipo": "Game type",
+      "lista": "Add to"
+    },
+    "catalogo": {
+      "dnd5e": "D&D 5e",
+      "catan": "Catan",
+      "magicCommander": "Magic: Commander",
+      "cthulhu": "La Llamada de Cthulhu",
+      "terraformingMars": "Terraforming Mars",
+      "pokemonTcg": "Pokémon TCG",
+      "root": "Root",
+      "duneImperium": "Dune Imperium",
+      "pathfinder2e": "Pathfinder 2e"
     }
   }
 }

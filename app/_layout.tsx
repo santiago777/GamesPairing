@@ -1,4 +1,18 @@
+import {
+  PermanentMarker_400Regular,
+} from '@expo-google-fonts/permanent-marker';
+import {
+  SplineSansMono_600SemiBold,
+} from '@expo-google-fonts/spline-sans-mono';
+import {
+  Truculenta_400Regular,
+  Truculenta_500Medium,
+  Truculenta_600SemiBold,
+  Truculenta_700Bold,
+} from '@expo-google-fonts/truculenta';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { Stack } from 'expo-router/stack';
 import { useEffect, useState } from 'react';
@@ -13,6 +27,7 @@ import {
   configurarGestorConexionConsulta,
   persistidorConsulta,
 } from '@/compartido/servicios/cliente-consulta';
+import { colores, familiasFuente } from '@/compartido/tema';
 import { useAlmacenAutenticacion } from '@/funciones/autenticacion/estado/almacen-autenticacion';
 import { useInicializarAutenticacion } from '@/funciones/autenticacion/hooks/use-inicializar-autenticacion';
 import { inicializarIdioma, instanciaI18n } from '@/i18n/configuracion';
@@ -27,12 +42,13 @@ function NavegacionRaiz() {
   const sesion = useAlmacenAutenticacion((estado) => estado.sesion);
   const cargando = useAlmacenAutenticacion((estado) => estado.cargando);
   const registroCompleto = useAlmacenAutenticacion((estado) => estado.registroCompleto);
+  const perfilCompleto = useAlmacenAutenticacion((estado) => estado.perfilCompleto);
   const haySesion = sesion !== null;
 
   if (cargando) {
     return (
       <View style={estilos.cargando} accessibilityLabel={t('comun.cargando')}>
-        <ActivityIndicator size="large" color="#1D4ED8" />
+        <ActivityIndicator size="large" color={colores.primary} />
         <Text style={estilos.textoCargando}>{t('comun.cargando')}</Text>
       </View>
     );
@@ -41,12 +57,19 @@ function NavegacionRaiz() {
   return (
     <>
       <AvisoSinConexion />
-      <Stack>
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: colores.paper },
+          headerTitleStyle: {
+            fontFamily: familiasFuente.titulo,
+            color: colores.ink,
+          },
+          headerTintColor: colores.ink,
+          contentStyle: { backgroundColor: colores.paper },
+        }}
+      >
         <Stack.Protected guard={!haySesion}>
-          <Stack.Screen
-            name="iniciar-sesion"
-            options={{ headerShown: false }}
-          />
+          <Stack.Screen name="iniciar-sesion" options={{ headerShown: false }} />
           <Stack.Screen name="registro" options={{ headerShown: false }} />
         </Stack.Protected>
 
@@ -54,8 +77,20 @@ function NavegacionRaiz() {
           <Stack.Screen name="consentimiento" options={{ headerShown: false }} />
         </Stack.Protected>
 
-        <Stack.Protected guard={haySesion && registroCompleto}>
-          <Stack.Screen name="index" options={{ title: t('comun.nombreApp') }} />
+        <Stack.Protected guard={haySesion && registroCompleto && !perfilCompleto}>
+          <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+        </Stack.Protected>
+
+        <Stack.Protected guard={haySesion && registroCompleto && perfilCompleto}>
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="perfil"
+            options={{ title: t('perfil.tituloFicha') }}
+          />
+          <Stack.Screen
+            name="perfil/editar"
+            options={{ title: t('perfil.editar.titulo') }}
+          />
           <Stack.Screen name="ajustes" options={{ title: t('ajustes.titulo') }} />
         </Stack.Protected>
 
@@ -71,6 +106,15 @@ function NavegacionRaiz() {
 export default function RootLayout() {
   const preferenciaIdioma = useAlmacenAjustes((estado) => estado.preferenciaIdioma);
   const [idiomaListo, setIdiomaListo] = useState(false);
+  const [fuentesCargadas, errorFuentes] = useFonts({
+    PermanentMarker_400Regular,
+    Truculenta_400Regular,
+    Truculenta_500Medium,
+    Truculenta_600SemiBold,
+    Truculenta_700Bold,
+    SplineSansMono_600SemiBold,
+    ...MaterialCommunityIcons.font,
+  });
 
   useEffect(() => {
     let activo = true;
@@ -78,7 +122,6 @@ export default function RootLayout() {
     void inicializarIdioma(preferenciaIdioma).finally(() => {
       if (activo) {
         setIdiomaListo(true);
-        void SplashScreen.hideAsync();
       }
     });
 
@@ -87,7 +130,16 @@ export default function RootLayout() {
     };
   }, [preferenciaIdioma]);
 
-  if (!idiomaListo) {
+  const fuentesListas = fuentesCargadas || Boolean(errorFuentes);
+  const listo = idiomaListo && fuentesListas;
+
+  useEffect(() => {
+    if (listo) {
+      void SplashScreen.hideAsync();
+    }
+  }, [listo]);
+
+  if (!listo) {
     return null;
   }
 
@@ -111,10 +163,11 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 12,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colores.paper,
   },
   textoCargando: {
+    fontFamily: familiasFuente.cuerpo,
     fontSize: 15,
-    color: '#4B5563',
+    color: colores.inkSuave,
   },
 });

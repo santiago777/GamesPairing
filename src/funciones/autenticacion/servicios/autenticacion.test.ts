@@ -5,6 +5,7 @@ import {
   guardarRegistroInicial,
   obtenerClaveErrorAutenticacion,
   obtenerParametrosUrl,
+  verificarRegistroCompleto,
 } from '@/funciones/autenticacion/servicios/autenticacion';
 
 jest.mock('@/compartido/servicios/cliente-supabase', () => ({
@@ -21,6 +22,15 @@ jest.mock('expo-linking', () => ({
 }));
 
 const obtenerClienteMock = obtenerClienteSupabase as jest.Mock;
+
+function crearConsultaPerfilSimulada(respuesta: unknown): Record<string, jest.Mock> {
+  const consulta: Record<string, jest.Mock> = {};
+  consulta.select = jest.fn(() => consulta);
+  consulta.eq = jest.fn(() => consulta);
+  consulta.maybeSingle = jest.fn(() => Promise.resolve(respuesta));
+  return consulta;
+}
+
 
 describe('servicio de autenticacion', () => {
   beforeEach(() => {
@@ -118,5 +128,45 @@ describe('servicio de autenticacion', () => {
         fechaNacimiento: '1995-05-10',
       }),
     ).rejects.toBeInstanceOf(ErrorAutenticacion);
+  });
+
+  it('devuelve si el perfil esta completo ademas del registro y el consentimiento', async () => {
+    const perfilConsulta = crearConsultaPerfilSimulada({
+      data: { id: 'usuario-1', apodo: 'Ana', perfil_completo: true },
+      error: null,
+    });
+    const consentimientoConsulta = crearConsultaPerfilSimulada({
+      data: { id: 'consentimiento-1' },
+      error: null,
+    });
+    obtenerClienteMock.mockReturnValue({
+      from: jest.fn((tabla: string) =>
+        tabla === 'perfiles' ? perfilConsulta : consentimientoConsulta,
+      ),
+    });
+
+    const estado = await verificarRegistroCompleto('usuario-1');
+
+    expect(estado).toEqual({ completo: true, perfilCompleto: true, apodo: 'Ana' });
+  });
+
+  it('marca perfil incompleto cuando el onboarding no ha terminado', async () => {
+    const perfilConsulta = crearConsultaPerfilSimulada({
+      data: { id: 'usuario-1', apodo: 'Ana', perfil_completo: false },
+      error: null,
+    });
+    const consentimientoConsulta = crearConsultaPerfilSimulada({
+      data: { id: 'consentimiento-1' },
+      error: null,
+    });
+    obtenerClienteMock.mockReturnValue({
+      from: jest.fn((tabla: string) =>
+        tabla === 'perfiles' ? perfilConsulta : consentimientoConsulta,
+      ),
+    });
+
+    const estado = await verificarRegistroCompleto('usuario-1');
+
+    expect(estado).toEqual({ completo: true, perfilCompleto: false, apodo: 'Ana' });
   });
 });
