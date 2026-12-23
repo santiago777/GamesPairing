@@ -13,6 +13,7 @@ Criterio de cierre por cada fase/tarea:
 
 ## Estado actual (23 de diciembre de 2026)
 - **Punto de continuacion:** rama `feature/autenticacion-rgpd`; remoto `origin` en `https://github.com/santiago777/GamesPairing.git`, con `main`, `develop` y `feature/autenticacion-rgpd` subidas. Disenos de Stitch actualizados a 14 pantallas en `docs/disenos/` (incluye login, registro, recuperar contrasena y onboarding de 4 pasos).
+- **Decisiones tomadas (23 de diciembre de 2026):** nombre visible provisional **DadoMatch** en variable global facil de cambiar (revisar antes de publicar); instalar las fuentes del diseno; tema oscuro para despues; recuperar contrasena para despues; onboarding de 4 pasos aprobado; avatar con IA pospuesto (solo subida de foto en el MVP).
 - **Rama activa:** `feature/autenticacion-rgpd` (creada desde `develop`).
 - **Fases 0 y 1:** completadas y fusionadas en `develop`.
 - **Fase 2:** completada y fusionada en `develop`; verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, región UE `eu-west-1` Irlanda, PostgreSQL 17): 3 migraciones aplicadas y 15/15 aserciones pgTAP correctas.
@@ -106,9 +107,9 @@ Criterio de cierre por cada fase/tarea:
 - [ ] Definir tokens del sistema de diseno en `src/compartido/tema/` a partir de `docs/disenos/sistema-diseno.md` (colores claro/oscuro, tipografia, espaciado, radios, sombras y movimiento).
 - [ ] Crear componentes base reutilizables (boton, campo de texto, chip, insignia, tarjeta, avatar y barra inferior) con borde de tinta `2px` y sombra solida.
 - [ ] Alinear las pantallas existentes de autenticacion, consentimiento, politica de privacidad y ajustes con el sistema visual, usando como referencia `iniciar_sesi_n` y `crear_cuenta` (manteniendo fecha de nacimiento +18 y consentimiento RGPD explicito aunque el diseno no los muestre).
-- [ ] Implementar recuperacion de contrasena segun `recuperar_contrase_a` (enlace magico con Supabase Auth, deep link y nueva contrasena) si se aprueba.
-- [ ] Implementar el onboarding de 4 pasos (`configura_tu_ficha`, `_paso_2`, `_paso_3`, `_paso_4`) o adaptarlo al modelo aprobado, decidiendo si "Saltar" deja el perfil incompleto.
-- [ ] Construir creacion/edicion de perfil: apodo, foto, idiomas, tipos de juego (mesa, rol, TCG), juegos favoritos, nivel, modalidad (presencial, online o ambas), disponibilidad y zona aproximada, usando como referencia `ficha_de_jugador`, `editar_ficha_y_juegos` y `foto_y_avatar_ia`.
+- [ ] Implementar recuperacion de contrasena segun `recuperar_contrase_a` (enlace magico con Supabase Auth, deep link y nueva contrasena) cuando se aborde despues del MVP.
+- [ ] Implementar el onboarding de 4 pasos (`configura_tu_ficha`, `_paso_2`, `_paso_3`, `_paso_4`), adaptado al modelo de BD que se apruebe y definiendo el comportamiento de "Saltar".
+- [ ] Construir creacion/edicion de perfil: apodo, foto (solo subida, sin IA en el MVP), idiomas, tipos de juego (mesa, rol, TCG), juegos favoritos, nivel, modalidad (presencial, online o ambas), disponibilidad y zona aproximada, usando como referencia `ficha_de_jugador`, `editar_ficha_y_juegos` y `foto_y_avatar_ia`.
 - [ ] Implementar pantalla de ajustes: selector de idioma (`es` / `en`), política de privacidad y **borrado de cuenta desde la app** con confirmación.
 - [ ] Habilitar lectura de perfil en caché cuando no hay conexión y aviso de estado offline.
 - [ ] Añadir traducciones `es.json` / `en.json` y pruebas de formularios, validación y modo offline.
@@ -167,28 +168,30 @@ Criterio de cierre por cada fase/tarea:
 Referencia: [docs/disenos/README.md](disenos/README.md) y [docs/disenos/sistema-diseno.md](disenos/sistema-diseno.md).
 
 ### Marca y nombre
-- [ ] Decidir el nombre definitivo de la app: el diseno usa **DadoMatch / DADO MATCH** y el proyecto se llama **GamesPairing**. No esta decidido.
-- [ ] Si cambia el nombre, actualizar: textos `comun.nombreApp` y politica de privacidad, `app.json` (`name`, `slug`, `scheme`), identificadores de iOS/Android, URL de redireccion OAuth en Supabase (`gamespairing://auth-callback`), correo de contacto y cualquier mencion en docs.
+- [x] Usar **DadoMatch** como nombre visible provisional del diseno (decision del 23 de diciembre de 2026), centralizado en una variable global `NOMBRE_APP` facil de cambiar y sin tocar identificadores tecnicos (`slug`, `scheme`, bundle/package) hasta que sea definitivo.
+- [ ] **Revisar antes de publicar:** confirmar nombre definitivo (GamesPairing frente a DadoMatch) y, si cambia, actualizar textos, `app.json`, identificadores iOS/Android, URL de redireccion OAuth en Supabase, correo de contacto y docs.
 - [ ] Decidir si el logo/dado D20 del diseno se convierte en icono y splash de la app (requiere generar/exportar assets).
 
 ### Tipografia e iconos (requieren aprobacion para anadir dependencias)
-- [ ] Decidir si se instalan las fuentes de Google del diseno: `Permanent Marker` (titulares), `Truculenta` (texto) y `Spline Sans Mono` (nivel, distancia, horas), por ejemplo con `expo-font` y paquetes `@expo-google-fonts`. Hasta entonces se usan fuentes del sistema.
+- [x] Aprobado instalar las fuentes de Google del diseno: `Permanent Marker` (titulares), `Truculenta` (texto) y `Spline Sans Mono` (nivel, distancia, horas), con `expo-font` y paquetes `@expo-google-fonts`.
 - [ ] Decidir el set de iconos para `Material Symbols Outlined` del diseno (por ejemplo `@expo/vector-icons`, `expo-symbols` o iconos propios). Revisar tamano y carga en iOS/Android.
 
 ### Componentes y sistema visual
 - [ ] Solicitar a Stitch la sticker sheet `components/` que menciona `dadomatch_design_system.md` (`avatar.html`, `button.html`, `card.html`, `chip.html`, `typography.html`); no viene en el ZIP exportado.
-- [ ] Decidir si el **tema oscuro** (paleta definida en `sistema-diseno.md`) entra en el MVP o queda para despues; no hay capturas disenadas en oscuro.
+- [x] El **tema oscuro** (paleta definida en `sistema-diseno.md`) queda para despues del MVP; no hay capturas disenadas en oscuro.
+- [ ] Implementar el tema oscuro en una fase posterior (revisar contraste y capturas antes).
 - [ ] Definir el boton "Vista previa" de la barra superior del diseno (funcion real o eliminarlo en la implementacion).
 - [ ] Disenar o adaptar las pantallas que aun no tienen referencia en Stitch: consentimiento RGPD, politica de privacidad y ajustes.
 
 ### Autenticacion y recuperacion de acceso (nuevos disenos)
 - [ ] Decidir si **Apple Sign In** se mantiene aunque los disenos de login/registro solo muestran Google; actualizar disenos o implementacion.
 - [ ] Mantener en el registro la **fecha de nacimiento (+18)**, la confirmacion de contrasena y el **consentimiento RGPD explicito**; el diseno de `crear_cuenta` no los incluye o los mezcla con "normas de buena rollo". Decidir si se reutiliza `consentimiento` por separado.
-- [ ] Implementar la pantalla de **recuperar contrasena** (`recuperar_contrase_a`): enviar enlace magico con `resetPasswordForEmail`, deep link de retorno, formulario de nueva contrasena, traducciones y pruebas. No estaba en la Fase 3.
+- [x] La pantalla de **recuperar contrasena** (`recuperar_contrase_a`) queda para despues del MVP; dejarlo apuntado: enviar enlace magico con `resetPasswordForEmail`, deep link de retorno, formulario de nueva contrasena, traducciones y pruebas.
 - [ ] Decidir si el registro con Google pide apodo/fecha despues en el onboarding o en consentimiento (orden de pasos: registro -> confirmar correo -> consentimiento -> onboarding).
 
 ### Onboarding y perfil (nuevos disenos)
-- [ ] Decidir si el onboarding de 4 pasos es obligatorio para marcar `perfil_completo` y que ocurre con "Saltar" (dejar perfil incompleto, volver a pedirlo al entrar o permitir usar la app con perfil minimo).
+- [x] El onboarding de 4 pasos entra en el MVP (decision del 23 de diciembre de 2026).
+- [ ] Definir si el onboarding es obligatorio para marcar `perfil_completo` y que ocurre con "Saltar" (dejar perfil incompleto, volver a pedirlo al entrar o permitir usar la app con perfil minimo).
 - [ ] Campos nuevos del onboarding sin columna en BD: **rol habitual** (Jugador/a, Master/DM, Ambos), **ambiente que busca** (risa y casual, rol narrativo, estrategia dura, novatos bienvenidos), **"quiero probar"** separado de "tengo" y **clase D&D**. Decidir si entran en el esquema (migracion + RLS + tipos) o si se recortan del diseno.
 - [ ] Definir como se guarda la **zona escrita** (ciudad/barrio) del paso 2 y el **radio de busqueda** (2-50 km): geocodificacion o seleccion manual para obtener coordenadas redondeadas, campo/columna o preferencia local. Nunca guardar ubicacion exacta.
 - [ ] Definir los valores cerrados de **disponibilidad** del onboarding y su mapeo a `disponibilidad text[]` y a los filtros de la Fase 5.
@@ -203,9 +206,9 @@ Referencia: [docs/disenos/README.md](disenos/README.md) y [docs/disenos/sistema-
 - [ ] Voz y terminologia del diseno ("Ficha", "Partidas", "Match", "Echar una partida"): decidir si se usa en es/en y anadir claves de traduccion coherentes.
 
 ### Avatar con IA (`foto_y_avatar_ia`)
-- [ ] Decidir si la generacion de avatar doodle con IA entra en el MVP o queda como mejora futura; no esta en el plan ni en la base de datos actual.
-- [ ] Si entra: elegir proveedor de IA y coste, definir consentimiento especifico y actualizar la politica de privacidad (se enviaria una foto del usuario a un tercero), decidir almacenamiento en el bucket privado `avatares`, limites de uso y borrado junto con la cuenta. Requiere aprobacion de dependencias, BD/RLS y Edge Function.
-- [ ] Si no entra: mantener solo subida de foto/avatar desde galeria o camara y retirar la pantalla de avatar IA del alcance del MVP.
+- [x] La generacion de avatar doodle con IA queda **pospuesta** (decision del 23 de diciembre de 2026); en el MVP solo se permite subir foto de perfil.
+- [ ] Dejar preparada la zona/UI del avatar para enganchar la IA mas adelante sin rehacer el perfil (solo si no anade complejidad excesiva).
+- [ ] Cuando se implemente en el futuro: elegir proveedor de IA y coste, definir consentimiento especifico y actualizar la politica de privacidad (se enviaria una foto del usuario a un tercero), almacenamiento en bucket privado `avatares`, limites de uso y borrado junto con la cuenta. Requiere aprobacion de dependencias, BD/RLS y Edge Function.
 
 ### Repositorio y assets
 - [ ] La carpeta `docs/disenos/` ocupa unos 41 MB (ZIP de 21 MB + capturas/imagenes descomprimidas). Decidir si se elimina el ZIP duplicado o se convierten las imagenes a WebP para aligerar el repo.

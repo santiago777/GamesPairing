@@ -96,15 +96,16 @@ El ZIP original se conserva como copia intacta de la exportacion. El HTML de Sti
 
 ## Notas y decisiones detectadas en el diseno
 
-- **Nombre de la app:** el diseno usa "DadoMatch" y "DADO MATCH". El proyecto se llama **GamesPairing**. Hay que decidir si DadoMatch es solo nombre de trabajo del diseno o si se cambia la marca.
+- **Nombre de la app:** se usa **DadoMatch** como nombre visible provisional (23/12/2026), centralizado en una variable global `NOMBRE_APP`; el proyecto tecnico sigue siendo GamesPairing. Revisar el nombre definitivo antes de publicar.
 - **Component sticker sheet:** `dadomatch_design_system.md` menciona archivos en `components/` (`avatar.html`, `button.html`, `card.html`, `chip.html`, `typography.html`) que **no vienen incluidos** en este ZIP. Si se necesitan, hay que exportarlos aparte.
-- **Avatar con IA:** `foto_y_avatar_ia` incluye generacion de avatar doodle con IA (clase, objeto, vibra). No esta en el alcance del plan actual ni en la base de datos; hay que decidir si entra en el MVP o queda como mejora futura.
+- **Avatar con IA:** `foto_y_avatar_ia` incluye generacion de avatar doodle con IA (clase, objeto, vibra). **Pospuesto** para despues del MVP (23/12/2026).
 - **Datos de ejemplo:** nombres, edades, juegos y ciudades de las capturas son ficticios; no se usan como datos reales.
 - **Privacidad:** el diseno muestra zona y distancia aproximada ("Madrid - Centro", "A 1,8 km"), alineado con la regla de nunca mostrar ubicacion exacta.
 - **Revision de seguridad:** se reviso el HTML/MD exportado y no contiene claves, tokens ni secretos; solo enlaces a Google Fonts, Tailwind CDN e imagenes. Las menciones a `password` son campos y scripts del formulario.
 - **Peso:** la exportacion actual ocupa unos 41 MB en `docs/disenos/` (ZIP de 21 MB + carpeta descomprimida). Si se quiere aligerar el repo, se pueden convertir capturas/imagenes a WebP o dejar solo las capturas y prescindir del ZIP duplicado.
-- **Login y registro:** los disenos muestran solo **Google** (no Apple), no piden fecha de nacimiento ni consentimiento RGPD explicito en el registro, y no tienen campo de repetir contrasena. Se mantienen la verificacion +18, el consentimiento y el flujo actual; hay que decidir que hacer con Apple y con la recuperacion de contrasena.
-- **Recuperar acceso:** el diseno propone un enlace magico por correo para crear una nueva contrasena. Supabase Auth permite `resetPasswordForEmail`, pero falta implementar la pantalla, el deep link de vuelta y la nueva contrasena.
-- **Onboarding de 4 pasos:** incluye barra de progreso y boton "Saltar". Hay que decidir si es obligatorio para marcar `perfil_completo`, si "Saltar" deja el perfil incompleto y como encaja con el consentimiento actual.
+- **Login y registro:** los disenos muestran solo **Google** (no Apple), no piden fecha de nacimiento ni consentimiento RGPD explicito en el registro, y no tienen campo de repetir contrasena. Se mantienen la verificacion +18, el consentimiento y el flujo actual; hay que decidir que hacer con Apple.
+- **Recuperar acceso:** el diseno propone un enlace magico por correo para crear una nueva contrasena. **Posuesto para despues del MVP** (23/12/2026): falta implementar pantalla, deep link de vuelta y nueva contrasena con `resetPasswordForEmail`.
+- **Onboarding de 4 pasos:** **aprobado para el MVP** (23/12/2026), incluye barra de progreso y boton "Saltar". Hay que decidir si es obligatorio para marcar `perfil_completo`, si "Saltar" deja el perfil incompleto y como encaja con el consentimiento actual.
+- **Avatar con IA:** **pospuesto para despues del MVP** (23/12/2026); en el MVP solo se sube foto.
 - **Campos del onboarding que no estan en la BD:** rol habitual (Jugador/Master/Ambos), ambiente que busca, "quiero probar" separado de "tengo", clase D&D, radio de busqueda y barrio/ciudad escrito a mano. Requieren migracion/RLS (con aprobacion) o adaptar el diseno al modelo actual.
 - **Zona y radio:** el paso 2 pide ciudad o barrio y un radio de 2 a 50 km. Hay que definir como se convierte la zona escrita en coordenadas redondeadas (geocodificacion o seleccion manual) sin guardar ubicacion exacta.
