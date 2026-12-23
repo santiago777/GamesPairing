@@ -2,6 +2,10 @@
 
 Tokens y reglas extraidos de `stitch/exportaciones/stitch_tabletop_match_mobile_app/dadomatch_design_system.md` y de las capturas de pantalla. Fuente original: diseno "DadoMatch" hecho en Google Stitch.
 
+## Estilo y estado de implementacion
+
+**Estado (23 de diciembre de 2026):** tokens implementados en `src/compartido/tema/` y componentes base en `src/compartido/componentes/`. En el MVP solo se usa el tema claro; la paleta oscura de mas abajo queda para despues del MVP. Mapa de pantallas implementadas en [README.md](README.md).
+
 Estilo: **cuaderno de aventuras ilustrado a mano alzada** con inspiracion D&D. Papel pergamino calido, tinta carbon, bordes de `2px`, sombras solidas sin difuminar (efecto pegatina/carta recortada) y pilulas de color para tipos de juego.
 
 ## Colores

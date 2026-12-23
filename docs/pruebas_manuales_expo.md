@@ -18,6 +18,58 @@ npx expo start
 - El archivo `.env` local debe existir con `EXPO_PUBLIC_SUPABASE_URL` y `EXPO_PUBLIC_SUPABASE_ANON_KEY`. Nunca se sube al repositorio.
 - Si hay cambios de codigo o fuentes raras: `npx expo start -c`.
 
+## Comandos utiles de Supabase (proyecto remoto)
+
+El proyecto Supabase remoto es `ccavphxawfllgycawxlh` (UE, Irlanda). El CLI se ejecuta con `npx --yes supabase@latest ...` y no necesita Docker si se usa `--remote`.
+
+```bash
+# Consultar o ejecutar un SQL (tambien el seed de cuentas de prueba)
+npx --yes supabase@latest db query --remote --yes -f supabase/seed/usuarios_prueba.sql
+
+# Aplicar migraciones nuevas (pedir aprobacion antes; desbloquea Keychain)
+npx --yes supabase@latest db push --remote --yes
+
+# Ejecutar pruebas RLS/pgTAP
+npx --yes supabase@latest db query --remote --yes -f supabase/tests/rls_pruebas.sql
+
+# Desplegar la Edge Function de borrado (pedir aprobacion antes)
+npx --yes supabase@latest functions deploy borrar-cuenta --project-ref ccavphxawfllgycawxlh --yes
+```
+
+- `db query` devuelve el resultado del ultimo `select` del archivo; si hay varios, ejecutarlos en archivos separados.
+- `supabase test db --remote` no sirve en esta maquina porque Docker no esta arrancado; usar `db query` con el archivo de pruebas.
+- No subir `.env` ni pegar claves `service_role`; las consultas remotas ya se autentican con la sesion del CLI.
+
+### Consultas utiles para revisar datos
+
+```sql
+-- Usuarios de Auth y si tienen el correo confirmado
+select id, email, email_confirmed_at, last_sign_in_at
+from auth.users
+order by created_at desc;
+
+-- Perfiles publicos
+select id, apodo, perfil_completo, creado_en
+from public.perfiles
+order by creado_en desc;
+
+-- Consentimiento RGPD
+select usuario_id, version_politica, aceptado_en
+from public.consentimientos_rgpd
+order by aceptado_en desc;
+```
+
+En el panel de Supabase: **Table Editor** (esquema `public`) para tablas, **Authentication -> Users** para usuarios/confirmacion y **Logs** (Auth, API, Postgres) para errores. El registro solo crea la fila de `auth.users`; `perfiles`, `datos_privados_usuario` y `consentimientos_rgpd` aparecen despues de iniciar sesion, aceptar consentimiento y completar onboarding.
+
+## Problemas frecuentes de Auth y Supabase
+
+- **Registro con un correo ya existente:** `auth.signUp` puede devolver un objeto con `id` nuevo, `identities: []` y `confirmation_sent_at`, pero **no crea usuario ni envia correo real**. Es la respuesta ofuscada de Supabase para no revelar que el correo existe. Comprobar el usuario real en `Authentication -> Users` o con SQL sobre `auth.users`.
+- **Enlace de confirmacion que da error:** los enlaces de Supabase son de un solo uso. Si la cuenta ya tiene `email_confirmed_at`, el correo ya se consumio; no hace falta volver a pulsarlo. Si no se recuerda la contrasena (recuperacion fuera del MVP), borrar el usuario en Authentication -> Users y crearlo de nuevo con **Add user -> Create new user** + Auto Confirm, o registrarse otra vez con otro correo/alias.
+- **No aparece nada en `perfiles` tras registrarse:** es normal hasta que el usuario inicia sesion, acepta consentimiento y completa el onboarding. El registro inicial solo escribe en `auth.users`.
+- **Error 500 `Database error querying schema` al iniciar sesion (solo seeds):** revisar que los tokens de `auth.users` (`confirmation_token`, `recovery_token`, `email_change_token_new`, `email_change`, `email_change_token_current`, `phone_change`, `phone_change_token`, `reauthentication_token`) esten en `''` y no en `NULL`. El seed `usuarios_prueba.sql` ya lo corrige.
+- **No se puede crear otro usuario con el mismo correo:** Supabase no permite duplicar correos en `auth.users`; usar alias de Gmail (`+gijon1`, etc.) o borrar el usuario anterior.
+- **Google/Apple no funcionan todavia:** los proveedores estan desactivados en Supabase; usar correo y contrasena.
+
 ## Cuentas de prueba (seed)
 
 El 23 de diciembre de 2026 se crearon **16 cuentas de prueba** en el proyecto Supabase remoto con `supabase/seed/usuarios_prueba.sql` (perfil completo, consentimiento RGPD, datos privados, ubicacion redondeada a 2 decimales y juegos en `tengo`/`quiero_probar`).
@@ -46,6 +98,10 @@ El 23 de diciembre de 2026 se crearon **16 cuentas de prueba** en el proyecto Su
 | LuciaSur | `santiagofloresoyola+sevilla1@gmail.com` | Sevilla, Triana | mesa + rol |
 | IkerMazo | `santiagofloresoyola+bilbao1@gmail.com` | Bilbao, Indautxu | TCG |
 | ElenaMesa | `santiagofloresoyola+zaragoza1@gmail.com` | Zaragoza, Centro | mesa + rol |
+
+## Notas de pruebas del usuario
+
+- **23 de diciembre de 2026:** el usuario confirmo en Expo Go que el flujo de creacion de usuarios y la edicion de perfil funcionan correctamente. Pendiente anotar dispositivo/version y completar el resto de flujos del checklist; las incidencias nuevas se iran apuntando aqui y en la tabla de resultados.
 
 ## Registro de resultados
 

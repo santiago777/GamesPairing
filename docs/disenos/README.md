@@ -71,28 +71,28 @@ El ZIP original se conserva como copia intacta de la exportacion. El HTML de Sti
 
 | Diseno Stitch | Ruta / pantalla de la app | Fase | Estado |
 | --- | --- | --- | --- |
-| `iniciar_sesi_n` | Iniciar sesion (`app/iniciar-sesion.tsx`) | Fase 3 / 4 | Existe con estilos provisionales; pendiente alinear y anadir acceso a recuperar contrasena |
-| `crear_cuenta` | Registro (`app/registro.tsx`) y consentimiento (`app/consentimiento.tsx`) | Fase 3 / 4 | Existe con estilos provisionales; el diseno no muestra fecha de nacimiento ni consentimiento RGPD explicito (hay que mantenerlos) |
-| `recuperar_contrase_a` | Recuperar contrasena (`app/recuperar-contrasena.tsx`, por crear) | Fase 4 | Pendiente; funcionalidad no implementada en Fase 3 |
-| `configura_tu_ficha` | Onboarding paso 1: categorias y juegos favoritos | Fase 4 | Pendiente |
-| `configura_tu_ficha_paso_2` | Onboarding paso 2: modalidad, zona, radio y disponibilidad | Fase 4 | Pendiente; revisar campos respecto a BD |
-| `configura_tu_ficha_paso_3` | Onboarding paso 3: rol habitual, ambiente, presentacion y "quiero probar" | Fase 4 | Pendiente; revisar campos respecto a BD |
-| `configura_tu_ficha_paso_4` | Onboarding paso 4: avatar, apodo y clase D&D | Fase 4 | Pendiente; avatar IA y clase no estan en el MVP/BD |
-| `ficha_de_jugador` | Mi ficha / perfil (`app/perfil.tsx`, por crear) | Fase 4 | Pendiente |
-| `editar_ficha_y_juegos` | Editar ficha (`app/perfil/editar.tsx` o similar, por crear) | Fase 4 | Pendiente |
-| `foto_y_avatar_ia` | Foto y avatar (`app/perfil/avatar.tsx` o modal, por crear) | Fase 4 | Pendiente de decidir alcance del avatar IA |
-| `explorar` | Descubrir / tarjetas (`app/descubrir.tsx` o pestana, por crear) | Fase 5 | Pendiente |
+| `iniciar_sesi_n` | Iniciar sesion (`app/iniciar-sesion.tsx`) | Fase 3 / 4 | Implementada y alineada con el sistema visual; recuperar contrasena queda fuera del MVP y los proveedores Google/Apple siguen desactivados en Supabase |
+| `crear_cuenta` | Registro (`app/registro.tsx`) y consentimiento (`app/consentimiento.tsx`) | Fase 3 / 4 | Implementada y alineada; mantiene fecha de nacimiento +18 y consentimiento RGPD explicito en pantalla aparte |
+| `recuperar_contrase_a` | Recuperar contrasena (`app/recuperar-contrasena.tsx`, por crear) | Post-MVP | Pendiente por decision del 23/12/2026 (enlace magico con `resetPasswordForEmail` y deep link) |
+| `configura_tu_ficha` | Onboarding paso 1: categorias y juegos (`app/onboarding.tsx` + `src/funciones/perfil/componentes/paso1-categorias.tsx`) | Fase 4 | Implementado; onboarding obligatorio y sin boton "Saltar" |
+| `configura_tu_ficha_paso_2` | Onboarding paso 2: modalidad, zona, radio y disponibilidad (`paso2-modalidad-zona.tsx`) | Fase 4 | Implementado; zona escrita y coordenadas redondeadas a 2 decimales solo si el usuario pulsa usar ubicacion |
+| `configura_tu_ficha_paso_3` | Onboarding paso 3: rol habitual, ambiente, presentacion y "quiero probar" (`paso3-estilo.tsx`) | Fase 4 | Implementado con los campos anadidos en la migracion `20261223000001_perfil_onboarding.sql` |
+| `configura_tu_ficha_paso_4` | Onboarding paso 4: avatar, apodo y clase D&D (`paso4-avatar-clase.tsx`) | Fase 4 | Implementado; subida de foto activa y boton "Avatar IA" deshabilitado (pospuesto) |
+| `ficha_de_jugador` | Mi ficha / perfil (`app/perfil.tsx`) | Fase 4 | Implementada con cache offline |
+| `editar_ficha_y_juegos` | Editar ficha (`app/perfil/editar.tsx`) | Fase 4 | Implementada; incluye anadir/quitar juegos en "Tengo" y "Quiero probar" |
+| `foto_y_avatar_ia` | Foto y avatar (`src/funciones/perfil/componentes/selector-avatar.tsx`) | Fase 4 | Subida de foto a bucket privado `avatares` implementada; avatar con IA pospuesto |
+| `explorar` | Descubrir / tarjetas (`app/descubrir.tsx` o pestana, por crear) | Fase 5 | Pendiente; usar cuentas seed para pruebas |
 | `filtros_de_b_squeda` | Filtros de descubrimiento (modal o `app/descubrir/filtros.tsx`) | Fase 5 | Pendiente |
 | `match_cr_tico` | Aviso de coincidencia mutua (modal dentro de descubrir/coincidencias) | Fase 5-6 | Pendiente |
 | `matches_y_chat` | Coincidencias y chat (`app/coincidencias.tsx`, `app/chat/[id].tsx`) | Fase 6 | Pendiente |
 
 ## Como se usaran los disenos
 
-1. **Tokens primero:** `sistema-diseno.md` pasa a `src/compartido/tema/` (`colores.ts`, `tipografia.ts`, `espaciado.ts`, `radios.ts`, `sombras.ts`) antes de tocar pantallas.
+1. **Tokens primero:** `sistema-diseno.md` ya esta volcado en `src/compartido/tema/` (`colores.ts`, `tipografia.ts`, `espaciado.ts`, `sombras.ts`); los componentes base estan en `src/compartido/componentes/`.
 2. **Componentes base:** boton, campo de texto, chip, insignia, tarjeta, avatar y barra inferior se construyen en `src/compartido/componentes/` siguiendo los patrones de Stitch (borde de tinta 2px + sombra solida).
 3. **Pantallas por fase:** cada pantalla usa el diseno de su carpeta como referencia visual y anade estados que Stitch no muestra (carga, error, vacio, sin conexion, validacion).
 4. **Textos siempre traducidos:** ningun texto del HTML se copia directamente; se usan claves de `src/i18n/es.json` y `src/i18n/en.json`.
-5. **Fuentes e iconos:** Stitch usa `Permanent Marker`, `Truculenta`, `Spline Sans Mono` (Google Fonts) y `Material Symbols Outlined`. Habra que decidir que fuentes/iconos se instalan en Expo (requiere aprobacion para anadir dependencias); hasta entonces se usan tipografias del sistema.
+5. **Fuentes e iconos:** instaladas las fuentes `Permanent Marker`, `Truculenta` y `Spline Sans Mono` (`@expo-google-fonts/*`) y `@expo/vector-icons` (MaterialCommunityIcons como equivalente a `Material Symbols Outlined`).
 
 ## Notas y decisiones detectadas en el diseno
 
@@ -103,9 +103,10 @@ El ZIP original se conserva como copia intacta de la exportacion. El HTML de Sti
 - **Privacidad:** el diseno muestra zona y distancia aproximada ("Madrid - Centro", "A 1,8 km"), alineado con la regla de nunca mostrar ubicacion exacta.
 - **Revision de seguridad:** se reviso el HTML/MD exportado y no contiene claves, tokens ni secretos; solo enlaces a Google Fonts, Tailwind CDN e imagenes. Las menciones a `password` son campos y scripts del formulario.
 - **Peso:** la exportacion actual ocupa unos 41 MB en `docs/disenos/` (ZIP de 21 MB + carpeta descomprimida). Si se quiere aligerar el repo, se pueden convertir capturas/imagenes a WebP o dejar solo las capturas y prescindir del ZIP duplicado.
+- **Cuentas de prueba:** 16 cuentas seed creadas en el Supabase remoto (7 en Gijon y 9 en otras ciudades) para probar las fases 4-6; listado y contrasena en [docs/pruebas_manuales_expo.md](../pruebas_manuales_expo.md).
 - **Login y registro:** los disenos muestran solo **Google** (no Apple), no piden fecha de nacimiento ni consentimiento RGPD explicito en el registro, y no tienen campo de repetir contrasena. Se mantienen la verificacion +18, el consentimiento y el flujo actual; hay que decidir que hacer con Apple.
 - **Recuperar acceso:** el diseno propone un enlace magico por correo para crear una nueva contrasena. **Posuesto para despues del MVP** (23/12/2026): falta implementar pantalla, deep link de vuelta y nueva contrasena con `resetPasswordForEmail`.
-- **Onboarding de 4 pasos:** **aprobado para el MVP** (23/12/2026), incluye barra de progreso y boton "Saltar". Hay que decidir si es obligatorio para marcar `perfil_completo`, si "Saltar" deja el perfil incompleto y como encaja con el consentimiento actual.
+- **Onboarding de 4 pasos:** **implementado en el MVP** (23/12/2026) como obligatorio, con barra de progreso y **sin boton "Saltar"**; hasta completarlo no se marca `perfil_completo` ni se accede al resto de la app.
 - **Avatar con IA:** **pospuesto para despues del MVP** (23/12/2026); en el MVP solo se sube foto.
-- **Campos del onboarding que no estan en la BD:** rol habitual (Jugador/Master/Ambos), ambiente que busca, "quiero probar" separado de "tengo", clase D&D, radio de busqueda y barrio/ciudad escrito a mano. Requieren migracion/RLS (con aprobacion) o adaptar el diseno al modelo actual.
-- **Zona y radio:** el paso 2 pide ciudad o barrio y un radio de 2 a 50 km. Hay que definir como se convierte la zona escrita en coordenadas redondeadas (geocodificacion o seleccion manual) sin guardar ubicacion exacta.
+- **Campos del onboarding:** rol habitual, ambiente que busca, "quiero probar" separado de "tengo", clase D&D, radio de busqueda y barrio/ciudad escrito ya se anadieron al esquema en la migracion `20261223000001_perfil_onboarding.sql` (con RLS, tipos y pruebas pgTAP). Los titulos con bonificaciones y rasgos del diseno no entran sin nueva migracion aprobada.
+- **Zona y radio:** implementado con zona escrita (`perfiles.zona_aproximada`), radio de 2 a 50 km (`perfiles.radio_busqueda_km`) y, solo si el usuario pulsa usar ubicacion, coordenadas redondeadas a 2 decimales en `ubicaciones_aproximadas`; nunca se guarda ni muestra ubicacion exacta.
