@@ -11,13 +11,13 @@ Criterio de cierre por cada fase/tarea:
 
 ---
 
-## Estado actual (22 de diciembre de 2026)
-- **Punto de continuacion:** rama `feature/autenticacion-rgpd` con el arbol limpio; disenos de Stitch organizados en `docs/disenos/` y plan actualizado. Repo local sin remoto configurado (`git remote -v` vacio): el push esta pendiente de anadir la URL del repositorio.
+## Estado actual (23 de diciembre de 2026)
+- **Punto de continuacion:** rama `feature/autenticacion-rgpd`; remoto `origin` en `https://github.com/santiago777/GamesPairing.git`, con `main`, `develop` y `feature/autenticacion-rgpd` subidas. Disenos de Stitch actualizados a 14 pantallas en `docs/disenos/` (incluye login, registro, recuperar contrasena y onboarding de 4 pasos).
 - **Rama activa:** `feature/autenticacion-rgpd` (creada desde `develop`).
 - **Fases 0 y 1:** completadas y fusionadas en `develop`.
 - **Fase 2:** completada y fusionada en `develop`; verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, región UE `eu-west-1` Irlanda, PostgreSQL 17): 3 migraciones aplicadas y 15/15 aserciones pgTAP correctas.
 - **Fase 3:** código completo en `feature/autenticacion-rgpd` (validación +18, consentimiento RGPD, rutas protegidas y auth por correo/Google/Apple). `lint`, tipos y 28 pruebas correctas; bundles iOS y Android exportados sin errores. Configuración de Auth comprobada: correo activado con confirmación obligatoria; Google y Apple aún desactivados en Supabase.
-- **Disenos:** exportacion de Google Stitch (7 pantallas, sistema "DadoMatch") organizada en [docs/disenos/README.md](disenos/README.md) y tokens en [docs/disenos/sistema-diseno.md](disenos/sistema-diseno.md). Pendiente decidir marca, fuentes/iconos, tema oscuro y alcance del avatar IA; ver "Pendientes de diseno, marca y producto".
+- **Disenos:** exportacion de Google Stitch (14 pantallas, sistema "DadoMatch") organizada en [docs/disenos/README.md](disenos/README.md) y tokens en [docs/disenos/sistema-diseno.md](disenos/sistema-diseno.md). Incluye login, registro, recuperar contrasena, onboarding de 4 pasos, perfil/edicion, descubrir, filtros, match critico y chat. Pendiente decidir marca, fuentes/iconos, tema oscuro, recuperacion de contrasena, alcance del onboarding y avatar IA; ver "Pendientes de diseno, marca y producto".
 - **Pendiente inmediato:** configurar proveedores Google/Apple y URL de redirección `gamespairing://auth-callback`, probar el flujo en un dispositivo iOS/Android y fusionar `feature/autenticacion-rgpd` en `develop`.
 - **Siguiente fase:** Fase 4 — Perfil de jugador y ajustes (`feature/perfil-ajustes`), pendiente de planificar/aprobar detalles y de decidir los puntos de diseno que afectan al perfil.
 
@@ -105,8 +105,10 @@ Criterio de cierre por cada fase/tarea:
 - [ ] Crear rama `feature/perfil-ajustes` desde `develop`.
 - [ ] Definir tokens del sistema de diseno en `src/compartido/tema/` a partir de `docs/disenos/sistema-diseno.md` (colores claro/oscuro, tipografia, espaciado, radios, sombras y movimiento).
 - [ ] Crear componentes base reutilizables (boton, campo de texto, chip, insignia, tarjeta, avatar y barra inferior) con borde de tinta `2px` y sombra solida.
-- [ ] Alinear las pantallas existentes de autenticacion, consentimiento, politica de privacidad y ajustes con el sistema visual.
-- [ ] Construir creacion/edicion de perfil: apodo, foto, idiomas, tipos de juego (mesa, rol, TCG), juegos favoritos, nivel, modalidad (presencial, online o ambas), disponibilidad y zona aproximada, usando como referencia `docs/disenos/stitch/exportaciones/stitch_tabletop_match_mobile_app/ficha_de_jugador`, `editar_ficha_y_juegos` y `foto_y_avatar_ia`.
+- [ ] Alinear las pantallas existentes de autenticacion, consentimiento, politica de privacidad y ajustes con el sistema visual, usando como referencia `iniciar_sesi_n` y `crear_cuenta` (manteniendo fecha de nacimiento +18 y consentimiento RGPD explicito aunque el diseno no los muestre).
+- [ ] Implementar recuperacion de contrasena segun `recuperar_contrase_a` (enlace magico con Supabase Auth, deep link y nueva contrasena) si se aprueba.
+- [ ] Implementar el onboarding de 4 pasos (`configura_tu_ficha`, `_paso_2`, `_paso_3`, `_paso_4`) o adaptarlo al modelo aprobado, decidiendo si "Saltar" deja el perfil incompleto.
+- [ ] Construir creacion/edicion de perfil: apodo, foto, idiomas, tipos de juego (mesa, rol, TCG), juegos favoritos, nivel, modalidad (presencial, online o ambas), disponibilidad y zona aproximada, usando como referencia `ficha_de_jugador`, `editar_ficha_y_juegos` y `foto_y_avatar_ia`.
 - [ ] Implementar pantalla de ajustes: selector de idioma (`es` / `en`), política de privacidad y **borrado de cuenta desde la app** con confirmación.
 - [ ] Habilitar lectura de perfil en caché cuando no hay conexión y aviso de estado offline.
 - [ ] Añadir traducciones `es.json` / `en.json` y pruebas de formularios, validación y modo offline.
@@ -177,7 +179,20 @@ Referencia: [docs/disenos/README.md](disenos/README.md) y [docs/disenos/sistema-
 - [ ] Solicitar a Stitch la sticker sheet `components/` que menciona `dadomatch_design_system.md` (`avatar.html`, `button.html`, `card.html`, `chip.html`, `typography.html`); no viene en el ZIP exportado.
 - [ ] Decidir si el **tema oscuro** (paleta definida en `sistema-diseno.md`) entra en el MVP o queda para despues; no hay capturas disenadas en oscuro.
 - [ ] Definir el boton "Vista previa" de la barra superior del diseno (funcion real o eliminarlo en la implementacion).
-- [ ] Disenar o adaptar las pantallas que no tienen referencia en Stitch: iniciar sesion, registro, consentimiento, politica de privacidad y ajustes.
+- [ ] Disenar o adaptar las pantallas que aun no tienen referencia en Stitch: consentimiento RGPD, politica de privacidad y ajustes.
+
+### Autenticacion y recuperacion de acceso (nuevos disenos)
+- [ ] Decidir si **Apple Sign In** se mantiene aunque los disenos de login/registro solo muestran Google; actualizar disenos o implementacion.
+- [ ] Mantener en el registro la **fecha de nacimiento (+18)**, la confirmacion de contrasena y el **consentimiento RGPD explicito**; el diseno de `crear_cuenta` no los incluye o los mezcla con "normas de buena rollo". Decidir si se reutiliza `consentimiento` por separado.
+- [ ] Implementar la pantalla de **recuperar contrasena** (`recuperar_contrase_a`): enviar enlace magico con `resetPasswordForEmail`, deep link de retorno, formulario de nueva contrasena, traducciones y pruebas. No estaba en la Fase 3.
+- [ ] Decidir si el registro con Google pide apodo/fecha despues en el onboarding o en consentimiento (orden de pasos: registro -> confirmar correo -> consentimiento -> onboarding).
+
+### Onboarding y perfil (nuevos disenos)
+- [ ] Decidir si el onboarding de 4 pasos es obligatorio para marcar `perfil_completo` y que ocurre con "Saltar" (dejar perfil incompleto, volver a pedirlo al entrar o permitir usar la app con perfil minimo).
+- [ ] Campos nuevos del onboarding sin columna en BD: **rol habitual** (Jugador/a, Master/DM, Ambos), **ambiente que busca** (risa y casual, rol narrativo, estrategia dura, novatos bienvenidos), **"quiero probar"** separado de "tengo" y **clase D&D**. Decidir si entran en el esquema (migracion + RLS + tipos) o si se recortan del diseno.
+- [ ] Definir como se guarda la **zona escrita** (ciudad/barrio) del paso 2 y el **radio de busqueda** (2-50 km): geocodificacion o seleccion manual para obtener coordenadas redondeadas, campo/columna o preferencia local. Nunca guardar ubicacion exacta.
+- [ ] Definir los valores cerrados de **disponibilidad** del onboarding y su mapeo a `disponibilidad text[]` y a los filtros de la Fase 5.
+- [ ] Decidir si la **clase D&D** y el **avatar IA** del paso 4 entran en el MVP; si no, el paso 4 se limita a apodo y subida de foto.
 
 ### Diferencias entre el diseno y la base de datos (requieren aprobacion si se cambia el esquema)
 - [ ] **Clase / Titulo** ("Maga de Sofa", "Paladin de Eurogames") y **Rasgos** ("Cero toxicidad", "Acepto novatos"): no existen columnas para ellos en `perfiles`. Decidir si se anaden (migracion + RLS + tipos) o se eliminan del diseno.
@@ -193,7 +208,7 @@ Referencia: [docs/disenos/README.md](disenos/README.md) y [docs/disenos/sistema-
 - [ ] Si no entra: mantener solo subida de foto/avatar desde galeria o camara y retirar la pantalla de avatar IA del alcance del MVP.
 
 ### Repositorio y assets
-- [ ] La carpeta `docs/disenos/` ocupa unos 32 MB (ZIP original + imagenes descomprimidas). Decidir si se elimina el ZIP duplicado o se convierten las imagenes a WebP para aligerar el repo.
+- [ ] La carpeta `docs/disenos/` ocupa unos 41 MB (ZIP de 21 MB + capturas/imagenes descomprimidas). Decidir si se elimina el ZIP duplicado o se convierten las imagenes a WebP para aligerar el repo.
 - [ ] Revisar que futuras exportaciones de diseno no incluyan secretos, enlaces privados ni datos personales reales antes de commitear.
 
 ---
