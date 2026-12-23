@@ -12,16 +12,14 @@ Criterio de cierre por cada fase/tarea:
 ---
 
 ## Estado actual (23 de diciembre de 2026)
-- **Punto de continuacion:** rama `feature/autenticacion-rgpd`; remoto `origin` en `https://github.com/santiago777/GamesPairing.git`, con `main`, `develop` y `feature/autenticacion-rgpd` subidas. Disenos de Stitch actualizados a 14 pantallas en `docs/disenos/` (incluye login, registro, recuperar contrasena y onboarding de 4 pasos).
-- **Decisiones tomadas (23 de diciembre de 2026):** nombre visible provisional **DadoMatch** en variable global facil de cambiar (revisar antes de publicar); instalar las fuentes del diseno; tema oscuro para despues; recuperar contrasena para despues; onboarding de 4 pasos aprobado; avatar con IA pospuesto (solo subida de foto en el MVP).
-- **Rama activa:** `feature/autenticacion-rgpd` (creada desde `develop`).
-- **Fases 0 y 1:** completadas y fusionadas en `develop`.
-- **Fase 2:** completada y fusionada en `develop`; verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, región UE `eu-west-1` Irlanda, PostgreSQL 17): 3 migraciones aplicadas y 15/15 aserciones pgTAP correctas.
-- **Fase 3:** código completo en `feature/autenticacion-rgpd` (validación +18, consentimiento RGPD, rutas protegidas y auth por correo/Google/Apple). `lint`, tipos y 28 pruebas correctas; bundles iOS y Android exportados sin errores. Configuración de Auth comprobada: correo activado con confirmación obligatoria; Google y Apple aún desactivados en Supabase.
-- **Disenos:** exportacion de Google Stitch (14 pantallas, sistema "DadoMatch") organizada en [docs/disenos/README.md](disenos/README.md) y tokens en [docs/disenos/sistema-diseno.md](disenos/sistema-diseno.md). Incluye login, registro, recuperar contrasena, onboarding de 4 pasos, perfil/edicion, descubrir, filtros, match critico y chat. Pendiente decidir marca, fuentes/iconos, tema oscuro, recuperacion de contrasena, alcance del onboarding y avatar IA; ver "Pendientes de diseno, marca y producto".
-- **Pendiente inmediato:** configurar proveedores Google/Apple y URL de redirección `gamespairing://auth-callback`, probar el flujo en un dispositivo iOS/Android y fusionar `feature/autenticacion-rgpd` en `develop`.
-- **Siguiente fase:** Fase 4 — Perfil de jugador y ajustes (`feature/perfil-ajustes`), pendiente de planificar/aprobar detalles y de decidir los puntos de diseno que afectan al perfil.
-
+- **Punto de continuacion:** rama `feature/perfil-ajustes`; remoto `origin` en `https://github.com/santiago777/GamesPairing.git`. Disenos de Stitch actualizados a 14 pantallas en `docs/disenos/` (incluye login, registro, recuperar contrasena y onboarding de 4 pasos).
+- **Decisiones tomadas (23 de diciembre de 2026):** nombre visible provisional **DadoMatch** en variable global facil de cambiar (revisar antes de publicar); instalar las fuentes del diseno; tema oscuro para despues; recuperar contrasena para despues; onboarding de 4 pasos obligatorio y sin boton "Saltar"; avatar con IA pospuesto (solo subida de foto en el MVP); zona escrita y coordenadas redondeadas a 2 decimales solo si el usuario pulsa usar ubicacion.
+- **Rama activa:** `feature/perfil-ajustes` (creada desde `develop`).
+- **Fases 0, 1, 2 y 3:** completadas y fusionadas en `develop`. Fase 2 verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, region UE `eu-west-1` Irlanda, PostgreSQL 17), con la migracion de onboarding aplicada y 17/17 aserciones pgTAP correctas. Autenticacion por correo operativa; Google y Apple siguen desactivados en Supabase.
+- **Fase 4 (en curso):** sistema visual, onboarding obligatorio de 4 pasos, ficha de jugador editable, ajustes con idioma/privacidad/borrado de cuenta y cache offline implementados en `feature/perfil-ajustes`; `lint`, tipos y pruebas en verde y bundles exportados. Pendiente desplegar la Edge Function `borrar-cuenta`, probar en dispositivo iOS/Android y fusionar.
+- **Disenos:** exportacion de Google Stitch (14 pantallas, sistema "DadoMatch") organizada en [docs/disenos/README.md](disenos/README.md) y tokens en [docs/disenos/sistema-diseno.md](disenos/sistema-diseno.md). Incluye login, registro, recuperar contrasena, onboarding de 4 pasos, perfil/edicion, descubrir, filtros, match critico y chat; ver "Pendientes de diseno, marca y producto" para lo que queda fuera del MVP.
+- **Pendiente inmediato:** configurar proveedores Google/Apple y URL de redireccion `gamespairing://auth-callback`, desplegar `borrar-cuenta` en Supabase, probar los flujos en un dispositivo iOS/Android y fusionar `feature/perfil-ajustes` en `develop` (previa aprobacion).
+- **Siguiente fase:** Fase 5 — Descubrimiento y filtros (`feature/descubrir-tarjetas`).
 ---
 
 ## Stack tecnologico
@@ -82,7 +80,7 @@ Criterio de cierre por cada fase/tarea:
 - [x] Aplicar migraciones y ejecutar las pruebas pgTAP contra el proyecto Supabase remoto en región UE (`eu-west-1`, Irlanda) mediante `supabase db push` y `supabase db query`.
 - [x] Conceder permisos DML de las tablas al rol `authenticated` (migracion `20261219000003_permisos_roles.sql`).
 - [x] Crear `.env` local con `EXPO_PUBLIC_SUPABASE_URL` y la clave pública del proyecto.
-- [ ] Desplegar la Edge Function `borrar-cuenta` cuando se use desde la app (Fase 4).
+- [ ] Desplegar la Edge Function `borrar-cuenta` cuando se use desde la app (Fase 4; pendiente de autorizacion).
 - [x] Fusionar `feature/esquema-supabase-rls` en `develop` (previa aprobación).
 
 ---
@@ -98,24 +96,24 @@ Criterio de cierre por cada fase/tarea:
 - [x] Comprobar configuración de Auth en Supabase (correo activo con confirmación; Google y Apple desactivados).
 - [ ] Configurar proveedores Google/Apple y URLs de redirección (`gamespairing://auth-callback`) en Supabase.
 - [ ] Probar el flujo completo en un dispositivo iOS/Android (registro con confirmación de correo, inicio de sesión, consentimiento, cierre de sesión y OAuth cuando esté configurado).
-- [ ] Fusionar `feature/autenticacion-rgpd` en `develop` (previa aprobación).
+- [x] Fusionar `feature/autenticacion-rgpd` en `develop` (`3318f30`, previa aprobación).
 
 ---
 
 ## Fase 4 — Perfil de jugador y ajustes (`feature/perfil-ajustes`)
-- [ ] Crear rama `feature/perfil-ajustes` desde `develop`.
-- [ ] Definir tokens del sistema de diseno en `src/compartido/tema/` a partir de `docs/disenos/sistema-diseno.md` (colores claro/oscuro, tipografia, espaciado, radios, sombras y movimiento).
-- [ ] Crear componentes base reutilizables (boton, campo de texto, chip, insignia, tarjeta, avatar y barra inferior) con borde de tinta `2px` y sombra solida.
-- [ ] Alinear las pantallas existentes de autenticacion, consentimiento, politica de privacidad y ajustes con el sistema visual, usando como referencia `iniciar_sesi_n` y `crear_cuenta` (manteniendo fecha de nacimiento +18 y consentimiento RGPD explicito aunque el diseno no los muestre).
+- [x] Crear rama `feature/perfil-ajustes` desde `develop`.
+- [x] Definir tokens del sistema de diseno en `src/compartido/tema/` a partir de `docs/disenos/sistema-diseno.md` (colores claro/oscuro, tipografia, espaciado, radios, sombras y movimiento).
+- [x] Crear componentes base reutilizables (boton, campo de texto, chip, grupo de chips, barra de progreso, encabezado de marca, tarjeta y avatar) con borde de tinta `2px` y sombra solida.
+- [x] Alinear las pantallas existentes de autenticacion, consentimiento, politica de privacidad y ajustes con el sistema visual, usando como referencia `iniciar_sesi_n` y `crear_cuenta` (manteniendo fecha de nacimiento +18 y consentimiento RGPD explicito aunque el diseno no los muestre).
 - [ ] Implementar recuperacion de contrasena segun `recuperar_contrase_a` (enlace magico con Supabase Auth, deep link y nueva contrasena) cuando se aborde despues del MVP.
-- [ ] Implementar el onboarding de 4 pasos (`configura_tu_ficha`, `_paso_2`, `_paso_3`, `_paso_4`), adaptado al modelo de BD que se apruebe y definiendo el comportamiento de "Saltar".
-- [ ] Construir creacion/edicion de perfil: apodo, foto (solo subida, sin IA en el MVP), idiomas, tipos de juego (mesa, rol, TCG), juegos favoritos, nivel, modalidad (presencial, online o ambas), disponibilidad y zona aproximada, usando como referencia `ficha_de_jugador`, `editar_ficha_y_juegos` y `foto_y_avatar_ia`.
-- [ ] Implementar pantalla de ajustes: selector de idioma (`es` / `en`), política de privacidad y **borrado de cuenta desde la app** con confirmación.
-- [ ] Habilitar lectura de perfil en caché cuando no hay conexión y aviso de estado offline.
-- [ ] Añadir traducciones `es.json` / `en.json` y pruebas de formularios, validación y modo offline.
-- [ ] Ejecutar lint, tipos, pruebas y verificar en iOS/Android.
+- [x] Implementar el onboarding obligatorio de 4 pasos (`configura_tu_ficha`, `_paso_2`, `_paso_3`, `_paso_4`), sin boton "Saltar", adaptado al esquema aprobado (migracion `20261223000001_perfil_onboarding.sql` + tipos y pruebas RLS).
+- [x] Construir creacion/edicion de perfil: apodo, foto (solo subida a bucket privado, sin IA en el MVP), tipos de juego (mesa, rol, TCG), juegos que tengo y quiero probar, nivel, modalidad (presencial, online o ambas), disponibilidad, rol habitual, ambiente, clase D&D, radio y zona aproximada, usando como referencia `ficha_de_jugador`, `editar_ficha_y_juegos` y `foto_y_avatar_ia`. Los idiomas quedan con los valores ya guardados en el perfil (seleccion completa de idiomas tras el MVP).
+- [x] Implementar pantalla de ajustes: selector de idioma (`es` / `en` / automatico), politica de privacidad y **borrado de cuenta desde la app** con confirmacion (llama a la Edge Function `borrar-cuenta`).
+- [x] Habilitar lectura de perfil en caché cuando no hay conexión y aviso de estado offline.
+- [x] Añadir traducciones `es.json` / `en.json` y pruebas de validacion, servicio, componentes y modo offline.
+- [ ] Desplegar la Edge Function `borrar-cuenta` en Supabase y probar el borrado real.
+- [ ] Ejecutar lint, tipos, pruebas y verificar en iOS/Android (pendiente prueba en dispositivo; bundles exportados sin errores).
 - [ ] Fusionar `feature/perfil-ajustes` en `develop` (previa aprobación).
-
 ---
 
 ## Fase 5 — Descubrimiento y filtros (`feature/descubrir-tarjetas`)
@@ -154,13 +152,12 @@ Criterio de cierre por cada fase/tarea:
 
 ---
 
-## Decisiones pendientes antes de Fase 4
+## Decisiones pendientes
 - Confirmar el correo de contacto de privacidad (actualmente `privacidad@gamespairing.app` es un placeholder).
 - Decidir si Apple Sign In entra en el MVP o se deja desactivado hasta contar con cuenta de Apple Developer.
 - Decidir si se desactiva temporalmente la confirmación de correo en Supabase para acelerar las pruebas en dispositivo.
-- Definir cómo se pide la zona aproximada (manual o con permiso de ubicación) en la Fase 4.
-- Decidir los puntos de diseno que afectan al perfil: nombre/marca, fuentes/iconos, campos del diseno sin equivalente en BD y alcance del avatar IA (ver seccion siguiente).
-
+- [x] Zona aproximada: texto escrito (`zona_aproximada`) y, opcionalmente, coordenadas redondeadas a 2 decimales si el usuario pulsa usar ubicación (nunca ubicación exacta).
+- [x] Puntos de diseno del perfil: nombre/marca provisional DadoMatch, fuentes e iconos instalados, campos nuevos en BD aprobados y avatar IA pospuesto (ver seccion siguiente).
 ---
 
 ## Pendientes de diseno, marca y producto (exportacion de Stitch)
@@ -191,19 +188,19 @@ Referencia: [docs/disenos/README.md](disenos/README.md) y [docs/disenos/sistema-
 
 ### Onboarding y perfil (nuevos disenos)
 - [x] El onboarding de 4 pasos entra en el MVP (decision del 23 de diciembre de 2026).
-- [ ] Definir si el onboarding es obligatorio para marcar `perfil_completo` y que ocurre con "Saltar" (dejar perfil incompleto, volver a pedirlo al entrar o permitir usar la app con perfil minimo).
-- [ ] Campos nuevos del onboarding sin columna en BD: **rol habitual** (Jugador/a, Master/DM, Ambos), **ambiente que busca** (risa y casual, rol narrativo, estrategia dura, novatos bienvenidos), **"quiero probar"** separado de "tengo" y **clase D&D**. Decidir si entran en el esquema (migracion + RLS + tipos) o si se recortan del diseno.
-- [ ] Definir como se guarda la **zona escrita** (ciudad/barrio) del paso 2 y el **radio de busqueda** (2-50 km): geocodificacion o seleccion manual para obtener coordenadas redondeadas, campo/columna o preferencia local. Nunca guardar ubicacion exacta.
-- [ ] Definir los valores cerrados de **disponibilidad** del onboarding y su mapeo a `disponibilidad text[]` y a los filtros de la Fase 5.
-- [ ] Decidir si la **clase D&D** y el **avatar IA** del paso 4 entran en el MVP; si no, el paso 4 se limita a apodo y subida de foto.
+- [x] El onboarding es obligatorio para marcar `perfil_completo` y no tiene boton "Saltar"; sin completarlo no se accede al resto de la app (decision del 23 de diciembre de 2026).
+- [x] Campos nuevos del onboarding: **rol habitual**, **ambiente que busca**, **"quiero probar"** separado de "tengo" y **clase D&D** anadidos al esquema mediante migracion + RLS + tipos + pruebas pgTAP (17/17).
+- [x] La **zona escrita** (ciudad/barrio) se guarda en `perfiles.zona_aproximada`; el **radio de busqueda** (2-50 km) en `perfiles.radio_busqueda_km`; si se pulsa usar ubicacion se guardan coordenadas redondeadas a 2 decimales en `ubicaciones_aproximadas`. Nunca se guarda ubicacion exacta.
+- [x] Valores cerrados de **disponibilidad** definidos en constantes/validacion (`entre_semana`, `viernes_tarde`, `sabados`, `domingos`) y traducidos en `es.json`/`en.json`; se mapean a `disponibilidad text[]` para los filtros de la Fase 5.
+- [x] La **clase D&D** entra en el paso 4 (sin bonificaciones de juego, solo perfil); el **avatar IA** queda pospuesto y en su lugar se muestra un boton deshabilitado con nota.
 
 ### Diferencias entre el diseno y la base de datos (requieren aprobacion si se cambia el esquema)
-- [ ] **Clase / Titulo** ("Maga de Sofa", "Paladin de Eurogames") y **Rasgos** ("Cero toxicidad", "Acepto novatos"): no existen columnas para ellos en `perfiles`. Decidir si se anaden (migracion + RLS + tipos) o se eliminan del diseno.
-- [ ] **Juegos que tengo** frente a **Quiero probar**: `juegos_favoritos` no distingue entre ambos. Decidir si se anade un campo/estado o se unifica en una sola lista.
-- [ ] **Nivel numerico** ("Nvl. 18") frente al enum `nivel_jugador` (`principiante`, `intermedio`, `avanzado`). Decidir si se muestra el texto del enum o se cambia el modelo.
-- [ ] **Dias habituales** ("Entre semana", "Vie tarde", "Sabados"...) frente a `disponibilidad text[]`: definir valores cerrados, traduccion y validacion.
-- [ ] Zona aproximada y distancia: formato compacto en monoespaciada (`A 2,4 km` en es / `2.4 km` en en); confirmar redondeo y que nunca se muestre ubicacion exacta.
-- [ ] Voz y terminologia del diseno ("Ficha", "Partidas", "Match", "Echar una partida"): decidir si se usa en es/en y anadir claves de traduccion coherentes.
+- [x] Para el MVP se usa la **clase D&D** (`perfiles.clase_dnd`); los titulos con bonificaciones y los rasgos del diseno no se implementan sin aprobar antes una nueva migracion.
+- [x] **Juegos que tengo** frente a **Quiero probar** resuelto con la columna `lista_juego` en `juegos_favoritos` y unicidad por `(usuario_id, nombre_juego, tipo, lista)`.
+- [x] Se mantiene el enum `nivel_jugador` (`principiante`, `intermedio`, `avanzado`) traducido en la ficha y editable en el perfil; no se usa nivel numerico.
+- [x] **Dias habituales** con valores cerrados, traduccion y validacion en `disponibilidad` (ver arriba).
+- [x] Zona y radio se muestran en monoespaciada; las coordenadas se redondean a 2 decimales y la interfaz nunca muestra ubicacion exacta. La distancia entre usuarios se implementara en la Fase 5 con los datos redondeados.
+- [x] Voz y terminologia del diseno adaptadas con claves de traduccion coherentes en `es.json` y `en.json` (ficha, partida, match).
 
 ### Avatar con IA (`foto_y_avatar_ia`)
 - [x] La generacion de avatar doodle con IA queda **pospuesta** (decision del 23 de diciembre de 2026); en el MVP solo se permite subir foto de perfil.
