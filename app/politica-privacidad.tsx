@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { Tarjeta } from '@/compartido/componentes/tarjeta';
+import { colores, espaciado, familiasFuente } from '@/compartido/tema';
+
 const SECCIONES = [
   { titulo: 'responsableTitulo', texto: 'responsableTexto' },
   { titulo: 'datosTitulo', texto: 'datosTexto' },
@@ -21,14 +24,16 @@ export default function PoliticaPrivacidadScreen() {
       <Text style={estilos.intro}>{t('politicaPrivacidad.intro')}</Text>
 
       {SECCIONES.map((seccion) => (
-        <View key={seccion.titulo} style={estilos.seccion}>
-          <Text style={estilos.tituloSeccion}>
-            {t(`politicaPrivacidad.secciones.${seccion.titulo}`)}
-          </Text>
-          <Text style={estilos.textoSeccion}>
-            {t(`politicaPrivacidad.secciones.${seccion.texto}`)}
-          </Text>
-        </View>
+        <Tarjeta key={seccion.titulo} style={estilos.tarjeta}>
+          <View style={estilos.seccion}>
+            <Text style={estilos.tituloSeccion}>
+              {t(`politicaPrivacidad.secciones.${seccion.titulo}`)}
+            </Text>
+            <Text style={estilos.textoSeccion}>
+              {t(`politicaPrivacidad.secciones.${seccion.texto}`)}
+            </Text>
+          </View>
+        </Tarjeta>
       ))}
     </ScrollView>
   );
@@ -36,30 +41,37 @@ export default function PoliticaPrivacidadScreen() {
 
 const estilos = StyleSheet.create({
   contenido: {
-    padding: 20,
-    gap: 16,
-    backgroundColor: '#FFFFFF',
+    padding: espaciado.lg,
+    gap: espaciado.md,
+    backgroundColor: colores.paper,
+    paddingBottom: espaciado.seccion,
   },
   actualizado: {
-    fontSize: 12,
-    color: '#6B7280',
+    fontFamily: familiasFuente.mono,
+    fontSize: 11,
+    color: colores.inkSuave,
   },
   intro: {
+    fontFamily: familiasFuente.cuerpo,
     fontSize: 15,
     lineHeight: 22,
-    color: '#1F2937',
+    color: colores.ink,
+  },
+  tarjeta: {
+    padding: espaciado.lg,
   },
   seccion: {
-    gap: 4,
+    gap: espaciado.xs,
   },
   tituloSeccion: {
+    fontFamily: familiasFuente.cuerpoNegrita,
     fontSize: 16,
-    fontWeight: '700',
-    color: '#111827',
+    color: colores.ink,
   },
   textoSeccion: {
+    fontFamily: familiasFuente.cuerpo,
     fontSize: 14,
     lineHeight: 20,
-    color: '#374151',
+    color: colores.inkSuave,
   },
 });

@@ -6,6 +6,7 @@ describe('almacen de autenticacion', () => {
       sesion: null,
       cargando: true,
       registroCompleto: false,
+      perfilCompleto: false,
       apodo: null,
       datosPendientes: null,
     });
@@ -32,5 +33,13 @@ describe('almacen de autenticacion', () => {
 
     useAlmacenAutenticacion.getState().establecerCargando(false);
     expect(useAlmacenAutenticacion.getState().cargando).toBe(false);
+  });
+
+  it('actualiza el estado de perfil completo tras el onboarding', () => {
+    useAlmacenAutenticacion.getState().establecerPerfilCompleto(true);
+    expect(useAlmacenAutenticacion.getState().perfilCompleto).toBe(true);
+
+    useAlmacenAutenticacion.getState().establecerPerfilCompleto(false);
+    expect(useAlmacenAutenticacion.getState().perfilCompleto).toBe(false);
   });
 });

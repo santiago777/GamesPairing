@@ -2,6 +2,7 @@ import * as Localization from 'expo-localization';
 import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import { NOMBRE_APP } from '@/compartido/constantes/marca';
 import en from '@/i18n/en.json';
 import es from '@/i18n/es.json';
 
@@ -53,6 +54,9 @@ export async function inicializarIdioma(
       fallbackLng: 'en',
       interpolation: {
         escapeValue: false,
+        defaultVariables: {
+          nombreApp: NOMBRE_APP,
+        },
       },
     });
   } else if (instanciaI18n.language !== idiomaObjetivo) {

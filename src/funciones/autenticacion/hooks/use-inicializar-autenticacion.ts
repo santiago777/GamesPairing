@@ -12,6 +12,9 @@ export function useInicializarAutenticacion(): void {
   const establecerSesion = useAlmacenAutenticacion((estado) => estado.establecerSesion);
   const establecerCargando = useAlmacenAutenticacion((estado) => estado.establecerCargando);
   const establecerRegistro = useAlmacenAutenticacion((estado) => estado.establecerRegistro);
+  const establecerPerfilCompleto = useAlmacenAutenticacion(
+    (estado) => estado.establecerPerfilCompleto,
+  );
 
   useEffect(() => {
     let activo = true;
@@ -34,6 +37,7 @@ export function useInicializarAutenticacion(): void {
 
       if (!sesion) {
         establecerRegistro(false, null);
+        establecerPerfilCompleto(false);
         establecerCargando(false);
         return;
       }
@@ -45,11 +49,13 @@ export function useInicializarAutenticacion(): void {
           return;
         }
         establecerRegistro(estadoRegistro.completo, estadoRegistro.apodo);
+        establecerPerfilCompleto(estadoRegistro.perfilCompleto);
       } catch {
         if (!activo) {
           return;
         }
         establecerRegistro(false, null);
+        establecerPerfilCompleto(false);
       } finally {
         if (activo) {
           establecerCargando(false);
@@ -77,5 +83,5 @@ export function useInicializarAutenticacion(): void {
       activo = false;
       data.subscription.unsubscribe();
     };
-  }, [establecerCargando, establecerRegistro, establecerSesion]);
+  }, [establecerCargando, establecerPerfilCompleto, establecerRegistro, establecerSesion]);
 }

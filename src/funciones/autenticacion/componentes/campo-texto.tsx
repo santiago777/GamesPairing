@@ -1,5 +1,7 @@
 import { StyleSheet, Text, TextInput, View, type KeyboardTypeOptions, type TextInputProps } from 'react-native';
 
+import { colores, familiasFuente, radios } from '@/compartido/tema';
+
 interface PropsCampoTexto {
   etiqueta: string;
   valor: string;
@@ -13,6 +15,7 @@ interface PropsCampoTexto {
   autoComplete?: TextInputProps['autoComplete'];
   maxLength?: number;
   editable?: boolean;
+  multiline?: boolean;
   testID?: string;
 }
 
@@ -29,17 +32,22 @@ export function CampoTexto({
   autoComplete,
   maxLength,
   editable = true,
+  multiline = false,
   testID,
 }: PropsCampoTexto) {
   return (
     <View style={estilos.contenedor}>
       <Text style={estilos.etiqueta}>{etiqueta}</Text>
       <TextInput
-        style={[estilos.entrada, error ? estilos.entradaError : null]}
+        style={[
+          estilos.entrada,
+          multiline ? estilos.entradaMultilinea : null,
+          error ? estilos.entradaError : null,
+        ]}
         value={valor}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor="#9CA3AF"
+        placeholderTextColor={colores.outline}
         secureTextEntry={seguro}
         keyboardType={keyboardType}
         autoCapitalize={autoCapitalize}
@@ -47,6 +55,8 @@ export function CampoTexto({
         autoComplete={autoComplete}
         maxLength={maxLength}
         editable={editable}
+        multiline={multiline}
+        textAlignVertical={multiline ? 'top' : 'center'}
         accessibilityLabel={etiqueta}
         testID={testID}
       />
@@ -65,29 +75,35 @@ const estilos = StyleSheet.create({
     gap: 6,
   },
   etiqueta: {
+    fontFamily: familiasFuente.cuerpoNegrita,
     fontSize: 14,
-    fontWeight: '600',
-    color: '#374151',
+    color: colores.ink,
   },
   entrada: {
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: colores.ink,
+    borderRadius: radios.md,
     paddingHorizontal: 14,
     paddingVertical: 12,
+    fontFamily: familiasFuente.cuerpo,
     fontSize: 16,
-    color: '#111827',
-    backgroundColor: '#FFFFFF',
+    color: colores.ink,
+    backgroundColor: colores.surface,
+  },
+  entradaMultilinea: {
+    minHeight: 110,
   },
   entradaError: {
-    borderColor: '#DC2626',
+    borderColor: colores.error,
   },
   ayuda: {
+    fontFamily: familiasFuente.cuerpo,
     fontSize: 12,
-    color: '#6B7280',
+    color: colores.inkSuave,
   },
   error: {
+    fontFamily: familiasFuente.cuerpoMedio,
     fontSize: 12,
-    color: '#DC2626',
+    color: colores.error,
   },
 });
