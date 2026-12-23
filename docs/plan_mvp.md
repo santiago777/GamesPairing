@@ -16,7 +16,7 @@ Criterio de cierre por cada fase/tarea:
 - **Decisiones tomadas (23 de diciembre de 2026):** nombre visible provisional **DadoMatch** en variable global facil de cambiar (revisar antes de publicar); instalar las fuentes del diseno; tema oscuro para despues; recuperar contrasena para despues; onboarding de 4 pasos obligatorio y sin boton "Saltar"; avatar con IA pospuesto (solo subida de foto en el MVP); zona escrita y coordenadas redondeadas a 2 decimales solo si el usuario pulsa usar ubicacion.
 - **Rama activa:** `feature/perfil-ajustes` (creada desde `develop`).
 - **Fases 0, 1, 2 y 3:** completadas y fusionadas en `develop`. Fase 2 verificada contra el proyecto Supabase remoto (`ccavphxawfllgycawxlh`, region UE `eu-west-1` Irlanda, PostgreSQL 17), con la migracion de onboarding aplicada y 17/17 aserciones pgTAP correctas. Autenticacion por correo operativa; Google y Apple siguen desactivados en Supabase.
-- **Fase 4 (en curso):** sistema visual, onboarding obligatorio de 4 pasos, ficha de jugador editable, ajustes con idioma/privacidad/borrado de cuenta y cache offline implementados en `feature/perfil-ajustes`; `lint`, tipos y pruebas en verde y bundles exportados. Pendiente desplegar la Edge Function `borrar-cuenta`, probar en dispositivo iOS/Android y fusionar.
+- **Fase 4 (en curso):** sistema visual, onboarding obligatorio de 4 pasos, ficha de jugador editable, ajustes con idioma/privacidad/borrado de cuenta y cache offline implementados en `feature/perfil-ajustes`; `lint`, tipos y pruebas en verde y bundles exportados. Edge Function `borrar-cuenta` desplegada en Supabase; probar en dispositivo iOS/Android y borrado real con cuenta de pruebas.
 - **Disenos:** exportacion de Google Stitch (14 pantallas, sistema "DadoMatch") organizada en [docs/disenos/README.md](disenos/README.md) y tokens en [docs/disenos/sistema-diseno.md](disenos/sistema-diseno.md). Incluye login, registro, recuperar contrasena, onboarding de 4 pasos, perfil/edicion, descubrir, filtros, match critico y chat; ver "Pendientes de diseno, marca y producto" para lo que queda fuera del MVP.
 - **Pendiente inmediato:** configurar proveedores Google/Apple y URL de redireccion `gamespairing://auth-callback`, desplegar `borrar-cuenta` en Supabase, probar los flujos en un dispositivo iOS/Android y fusionar `feature/perfil-ajustes` en `develop` (previa aprobacion).
 - **Siguiente fase:** Fase 5 — Descubrimiento y filtros (`feature/descubrir-tarjetas`).
@@ -80,7 +80,7 @@ Criterio de cierre por cada fase/tarea:
 - [x] Aplicar migraciones y ejecutar las pruebas pgTAP contra el proyecto Supabase remoto en región UE (`eu-west-1`, Irlanda) mediante `supabase db push` y `supabase db query`.
 - [x] Conceder permisos DML de las tablas al rol `authenticated` (migracion `20261219000003_permisos_roles.sql`).
 - [x] Crear `.env` local con `EXPO_PUBLIC_SUPABASE_URL` y la clave pública del proyecto.
-- [ ] Desplegar la Edge Function `borrar-cuenta` cuando se use desde la app (Fase 4; pendiente de autorizacion).
+- [x] Desplegar la Edge Function `borrar-cuenta` en Supabase (23 de diciembre de 2026); responde 401 ante peticiones sin JWT valido y sigue pendiente probar el borrado real con una cuenta de pruebas.
 - [x] Fusionar `feature/esquema-supabase-rls` en `develop` (previa aprobación).
 
 ---
@@ -111,7 +111,8 @@ Criterio de cierre por cada fase/tarea:
 - [x] Implementar pantalla de ajustes: selector de idioma (`es` / `en` / automatico), politica de privacidad y **borrado de cuenta desde la app** con confirmacion (llama a la Edge Function `borrar-cuenta`).
 - [x] Habilitar lectura de perfil en caché cuando no hay conexión y aviso de estado offline.
 - [x] Añadir traducciones `es.json` / `en.json` y pruebas de validacion, servicio, componentes y modo offline.
-- [ ] Desplegar la Edge Function `borrar-cuenta` en Supabase y probar el borrado real.
+- [x] Desplegar la Edge Function `borrar-cuenta` en Supabase (23 de diciembre de 2026).
+- [ ] Probar el borrado real de una cuenta de pruebas desde la app.
 - [ ] Ejecutar lint, tipos, pruebas y verificar en iOS/Android (pendiente prueba en dispositivo; bundles exportados sin errores).
 - [ ] Fusionar `feature/perfil-ajustes` en `develop` (previa aprobación).
 ---
