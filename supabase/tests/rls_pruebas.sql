@@ -7,7 +7,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
 
-select plan(15);
+select plan(17);
 
 -- Crear usuarios de prueba en auth.users
 insert into auth.users (id, email)
@@ -48,6 +48,9 @@ values ('11111111-1111-1111-1111-111111111111', '1.0');
 
 insert into public.juegos_favoritos (usuario_id, nombre_juego, tipo)
 values ('11111111-1111-1111-1111-111111111111', 'Catan', 'mesa');
+
+insert into public.juegos_favoritos (usuario_id, nombre_juego, tipo, lista)
+values ('11111111-1111-1111-1111-111111111111', 'Catan', 'mesa', 'quiero_probar');
 
 -- Simular sesion de Bruno
 set local role authenticated;
@@ -196,6 +199,32 @@ select is(
   (select count(*)::int from public.perfiles where id = '22222222-2222-2222-2222-222222222222'),
   0,
   'El bloqueo oculta el perfil en ambos sentidos'
+);
+
+-- 17. Ana conserva el mismo juego en tengo y quiero_probar
+select is(
+  (
+    select count(*)::int
+    from public.juegos_favoritos
+    where usuario_id = '11111111-1111-1111-1111-111111111111'
+      and nombre_juego = 'Catan'
+      and tipo = 'mesa'
+      and lista = 'quiero_probar'
+  ),
+  1,
+  'Un juego puede estar en tengo y en quiero_probar a la vez'
+);
+
+-- 18. El perfil rechaza un radio de busqueda fuera de rango
+select throws_ok(
+  $$
+    update public.perfiles
+    set radio_busqueda_km = 1
+    where id = '11111111-1111-1111-1111-111111111111'
+  $$,
+  '23514',
+  null,
+  'Rechaza radio de busqueda menor de 2 km'
 );
 
 select * from finish(true);

@@ -2,6 +2,14 @@ export type TipoJuego = 'mesa' | 'rol' | 'tcg';
 export type NivelJugador = 'principiante' | 'intermedio' | 'avanzado';
 export type ModalidadJuego = 'presencial' | 'online' | 'ambas';
 export type TipoInteraccion = 'aceptar' | 'descartar';
+export type RolHabitual = 'jugador' | 'master' | 'ambos';
+export type AmbienteBusqueda =
+  | 'risa_casual'
+  | 'rol_narrativo'
+  | 'estrategia_dura'
+  | 'novatos_bienvenidos';
+export type ClaseDnd = 'maga_estratega' | 'paladin' | 'picaro' | 'bardo';
+export type ListaJuego = 'tengo' | 'quiero_probar';
 export type MotivoDenuncia =
   | 'acoso'
   | 'spam'
@@ -22,6 +30,10 @@ export interface Perfil {
   modalidad: ModalidadJuego;
   disponibilidad: string[];
   zona_aproximada: string | null;
+  rol_habitual: RolHabitual | null;
+  ambiente_buscado: AmbienteBusqueda[];
+  clase_dnd: ClaseDnd | null;
+  radio_busqueda_km: number;
   perfil_completo: boolean;
   creado_en: string;
   actualizado_en: string;
@@ -60,6 +72,7 @@ export interface JuegoFavorito {
   usuario_id: string;
   nombre_juego: string;
   tipo: TipoJuego;
+  lista: ListaJuego;
   creado_en: string;
 }
 
